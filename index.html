@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اعجازِ علوم</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100dvh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #f4f7f5;
+    color: #1b2e1e;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #ffffff;
+    text-align: center;
+    padding: 12px 10px 10px;
+    border-bottom: 3px solid #147a3d;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .bismillah {
+    font-size: 18px;
+    font-weight: bold;
+    color: #147a3d;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 27px;
+    font-weight: 900;
+    color: #b32400;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  header p {
+    font-size: 13px;
+    color: #2c4a32;
+    font-weight: 700;
+  }
+  .main-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .account-box {
+    background: #ffffff;
+    border: 2px solid #147a3d;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .account-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .account-row input {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 1.5px solid #99b8a3;
+    border-radius: 8px;
+    text-align: center;
+    direction: ltr;
+    min-width: 0;
+  }
+  .account-row button {
+    background: #0b4f26;
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-bar {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #0b4f26;
+    text-align: center;
+  }
+  .search-box {
+    margin-bottom: 12px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 2px solid #147a3d;
+    border-radius: 10px;
+    background: #ffffff;
+    outline: none;
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .tool-card {
+    background: #ffffff;
+    border: 2px solid #147a3d;
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+    text-decoration: none;
+    color: #0b4f26;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 82px;
+  }
+  .tool-card:active {
+    transform: scale(0.97);
+    background: #e6f5ec;
+  }
+  .tool-badge {
+    font-size: 11px;
+    background: #e6f5ec;
+    color: #0b4f26;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-top: 6px;
+    border: 1px solid #147a3d;
+  }
+  .loading-msg {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #4a5e4e;
+    padding: 24px 12px;
+    grid-column: span 2;
+    border: 1.5px dashed #147a3d;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  footer {
+    background: #ffffff;
+    border-top: 3px solid #147a3d;
+    padding: 6px 8px;
+    flex-shrink: 0;
+  }
+  .footer-grid {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    text-align: center;
+    gap: 5px;
+  }
+  .footer-side {
+    width: 19%;
+    border: 1.5px solid #d4af37;
+    border-radius: 8px;
+    background: #fffdf5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 2px;
+    font-weight: bold;
+    color: #0b4f26;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .footer-center {
+    width: 62%;
+    border: 1.5px solid #147a3d;
+    border-radius: 8px;
+    background: #f4fbf6;
+    padding: 4px 4px;
+    line-height: 1.35;
+    font-weight: bold;
+    color: #0b4f26;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .footer-center .phone {
+    color: #b32400;
+    direction: ltr;
+    font-size: 12px;
+  }
+  .footer-center .email {
+    direction: ltr;
+    font-size: 11px;
+    color: #1b2e1e;
+  }
+  .footer-center .note {
+    font-size: 10.5px;
+    color: #0b4f26;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  <h1>اعجازِ علوم</h1>
+  <p>مجرب طلسمات، نقوش اور وظائف کا مستند ڈیجیٹل مرکز</p>
+</header>
+
+<div class="main-scroll">
+  <div class="account-box">
+    <div class="account-row">
+      <input type="password" id="userCode" placeholder="سبسکرپشن کوڈ درج کریں" autocomplete="off">
+      <button onclick="syncAccount()">تصدیق / لاگ ان</button>
+    </div>
+    <div class="status-bar" id="statusBar">کوڈ درج کر کے اپنا بیلنس اور محفوظ ڈیٹا چیک کریں</div>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" onkeyup="filterTools()" placeholder="ٹول تلاش کریں">
+  </div>
+
+  <div class="tools-grid" id="toolsGrid">
+    <div class="loading-msg" id="loadingMsg">فعال ٹولز لوڈ ہو رہے ہیں...</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-side">
+      <span>پیشکش</span>
+      <span>و</span>
+      <span>ترتیب</span>
+    </div>
+    <div class="footer-center">
+      <div>سید اعجاز قادری</div>
+      <div class="phone">923453232879</div>
+      <div class="email">S.Ajaz.apps@gmail.com</div>
+      <div class="note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+    </div>
+    <div class="footer-side">
+      <span>6</span>
+      <span>دسمبر</span>
+      <span>2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpBCqpCf96KjRF4tJ3a7nYIRwLFyZ5kPCOvsMq9e29Lfxo2cqwN6dUMjw33YEAi_E/exec";
+const MAX_TOOLS = 786;
+
+function getDeviceId() {
+  let id = localStorage.getItem("ijaz_device_id");
+  if (!id) {
+    id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+    localStorage.setItem("ijaz_device_id", id);
+  }
+  return id;
+}
+
+window.onload = async function() {
+  document.getElementById("userCode").value = "";
+  const savedCode = localStorage.getItem("ijaz_user_code");
+  if (savedCode) {
+    syncAccount(true, savedCode);
+  }
+  discoverActiveTools();
+};
+
+async function syncAccount(silent = false, storedCode = "") {
+  const inputEl = document.getElementById("userCode");
+  const codeToUse = storedCode || inputEl.value.trim().toUpperCase();
+  const statusBar = document.getElementById("statusBar");
+  if (!codeToUse) {
+    if (!silent) statusBar.innerText = "براہِ کرم اپنا کوڈ درج کریں۔";
+    return;
+  }
+  statusBar.innerText = "رابطہ ہو رہا ہے، انتظار فرمائیں...";
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "sync",
+        code: codeToUse,
+        deviceId: getDeviceId()
+      })
+    });
+    const data = await res.json();
+    if (data.status === "success") {
+      localStorage.setItem("ijaz_user_code", codeToUse);
+      inputEl.value = "";
+      if (data.customAbjad) localStorage.setItem("ijaz_custom_abjad", data.customAbjad);
+      if (data.unlockedWazaif) localStorage.setItem("ijaz_unlocked_wazaif", data.unlockedWazaif);
+      statusBar.innerHTML = "خوش آمدید: " + data.name + " | بیلنس: <span style='color:#b32400;'>" + data.points + "</span>";
+    } else {
+      inputEl.value = "";
+      statusBar.innerHTML = "<span style='color:#b32400;'>" + data.message + "</span>";
+    }
+  } catch (e) {
+    statusBar.innerText = "انٹرنیٹ یا سرور سے رابطہ نہیں ہو سکا۔";
+  }
+}
+
+async function discoverActiveTools() {
+  const grid = document.getElementById("toolsGrid");
+  const loadingMsg = document.getElementById("loadingMsg");
+  let foundAny = false;
+
+  for (let i = 1; i <= MAX_TOOLS; i++) {
+    const fileName = "tool" + i + ".html";
+    try {
+      const resp = await fetch(fileName);
+      if (resp.ok) {
+        const htmlText = await resp.text();
+        const titleMatch = htmlText.match(/<title>(.*?)<\/title>/i);
+        const toolTitle = titleMatch ? titleMatch[1] : ("ٹول نمبر " + i);
+        const badgeMatch = htmlText.match(/<meta name="tool-badge" content="(.*?)">/i);
+        const badgeText = badgeMatch ? badgeMatch[1] : "فعال ٹول";
+
+        if (!foundAny) {
+          loadingMsg.style.display = "none";
+          foundAny = true;
+        }
+
+        const card = document.createElement("a");
+        card.href = fileName;
+        card.className = "tool-card";
+        card.innerHTML = `<span>${toolTitle}</span><span class="tool-badge">${badgeText}</span>`;
+        grid.appendChild(card);
+      } else {
+        if (i > 15) break;
+      }
+    } catch (err) {
+      if (i > 15) break;
+    }
+  }
+
+  if (!foundAny) {
+    loadingMsg.innerText = "ابھی کوئی فعال ٹول شامل نہیں کیا گیا۔";
+  }
+}
+
+function filterTools() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const cards = document.querySelectorAll(".tool-card");
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(query) ? "flex" : "none";
+  });
+}
+</script>
+</body>
+</html>
