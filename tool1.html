@@ -33,7 +33,7 @@
   .f-center .name { font-size: 13px; font-weight: 900; color: #0f3d1e; }
   .f-center .phone { font-size: 12px; font-weight: 900; color: #c62828; direction: ltr; }
   .f-center .email { font-size: 10.5px; font-weight: 700; color: #1b2e22; direction: ltr; }
-  .f-center .note { font-size: 10.5px; font-weight: 800; color: #1b5e20; }
+  .f-center .note { font-size: 10.5px; font-weight: 800; color: #1b2e22; }
   .f-left { width: 21%; color: #1b5e20; font-size: 13px; font-weight: 900; line-height: 1.3; }
 </style>
 </head>
@@ -86,7 +86,8 @@
   </div>
   <div class="f-box f-center">
     <div class="name">سید اعجاز قادری</div>
-    <div class="phone">923453232879</div>    <div class="email">S.Ajaz.apps@gmail.com</div>
+    <div class="phone">923453232879</div>
+    <div class="email">S.Ajaz.apps@gmail.com</div>
     <div class="note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
   </div>
   <div class="f-box f-left">
@@ -99,7 +100,7 @@
   const COST_POINTS = 49;
 
   function getDeviceId() {
-    let id = localStorage.getItem("ijaz_device_id") || localStorage.getItem("deviceId");
+    let id = localStorage.getItem("ijaz_device_id");
     if (!id) {
       id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
       localStorage.setItem("ijaz_device_id", id);
@@ -108,7 +109,7 @@
   }
 
   function getSavedCode() {
-    return (localStorage.getItem("ijaz_sub_code") || localStorage.getItem("subCode") || "").trim().toUpperCase();
+    return (localStorage.getItem("ijaz_user_code") || "").trim().toUpperCase();
   }
 
   function openModal() {
@@ -126,8 +127,7 @@
 
   function saveCode() {
     const val = document.getElementById("subCodeInput").value.trim().toUpperCase();
-    localStorage.setItem("ijaz_sub_code", val);
-    localStorage.setItem("subCode", val);
+    localStorage.setItem("ijaz_user_code", val);
     closeModal();
     syncBalance();
   }
@@ -174,7 +174,8 @@
 
   function generateSixthHouseCode(pName, mName) {
     const pVal = calcAbjad(pName);
-    const mVal = calcAbjad(mName);    const total = pVal + mVal;
+    const mVal = calcAbjad(mName);
+    const total = pVal + mVal;
 
     const u1 = [getRem(pVal, 2), getRem(mVal, 2), getRem(total, 2), getRem(pVal + 1, 2)];
     const u2 = [getRem(mVal + 1, 2), getRem(total + 1, 2), getRem(pVal + 2, 2), getRem(mVal + 2, 2)];
