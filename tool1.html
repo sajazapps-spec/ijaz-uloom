@@ -3,266 +3,513 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>روحانی تشخیص - اعجازِ علوم</title>
+<title>روحانی تشخیص</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  html, body { height: 100dvh; width: 100%; overflow: hidden; background: #f3f7f4; color: #1b2e22; display: flex; flex-direction: column; }
-  header { position: fixed; top: 0; left: 0; right: 0; background: #ffffff; border-bottom: 2px solid #1b5e20; text-align: center; padding: 7px 5px; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
-  .bismillah { color: #0b6e27; font-size: 20px; font-weight: 900; line-height: 1.25; }
-  .tool-title { color: #c62828; font-size: 22px; font-weight: 900; margin-top: 2px; }
-  main { flex: 1; margin-top: 72px; margin-bottom: 78px; padding: 8px 12px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-  .status-bar { background: #e8f5e9; border: 1.5px solid #2e7d32; border-radius: 10px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800; }
-  .code-btn { background: #1b5e20; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .card { background: #ffffff; border: 1.5px solid #c8e6c9; border-radius: 12px; padding: 11px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-  label { display: block; font-size: 16px; font-weight: 800; color: #1b5e20; margin-bottom: 4px; }
-  input[type="text"] { width: 100%; padding: 9px 12px; font-size: 17px; font-weight: 700; border: 2px solid #81c784; border-radius: 8px; margin-bottom: 9px; outline: none; background: #f9fbf9; }
-  input[type="text"]:focus { border-color: #1b5e20; background: #fff; }
-  .submit-btn { width: 100%; background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #fff; border: none; padding: 11px; font-size: 18px; font-weight: 900; border-radius: 10px; cursor: pointer; box-shadow: 0 3px 6px rgba(27,94,32,0.3); }
-  .submit-btn:disabled { background: #9e9e9e; box-shadow: none; opacity: 0.75; }
-  .result-box { background: #fffde7; border: 2px solid #fbc02d; border-radius: 12px; padding: 10px; text-align: center; min-height: 92px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  .result-title { font-size: 15px; font-weight: 900; color: #1b5e20; margin-bottom: 4px; }
-  .result-text { font-size: 17.5px; font-weight: 900; color: #b71c1c; line-height: 1.4; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200; justify-content: center; align-items: center; padding: 16px; }
-  .modal-content { background: #fff; border-radius: 14px; padding: 16px; width: 100%; max-width: 360px; border: 2px solid #1b5e20; text-align: center; }
-  .device-box { background: #f1f8e9; border: 1.5px dashed #2e7d32; padding: 8px; border-radius: 8px; font-size: 14px; font-weight: 900; margin: 8px 0; direction: ltr; user-select: all; }
-  .wa-btn { display: block; width: 100%; background: #25D366; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-size: 16px; font-weight: 900; margin-top: 8px; }
-  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 2px solid #1b5e20; display: flex; justify-content: space-between; align-items: stretch; gap: 5px; padding: 5px 6px; z-index: 100; height: 74px; }
-  .f-box { border: 1.5px solid #c5a059; border-radius: 10px; background: #fdfdfb; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2px 4px; font-weight: 800; }
-  .f-right { width: 21%; color: #1b5e20; font-size: 12px; line-height: 1.25; }
-  .f-center { width: 58%; line-height: 1.22; }
-  .f-center .name { font-size: 13px; font-weight: 900; color: #0f3d1e; }
-  .f-center .phone { font-size: 12px; font-weight: 900; color: #c62828; direction: ltr; }
-  .f-center .email { font-size: 10.5px; font-weight: 700; color: #1b2e22; direction: ltr; }
-  .f-center .note { font-size: 10.5px; font-weight: 800; color: #1b5e20; }
-  .f-left { width: 21%; color: #1b5e20; font-size: 13px; font-weight: 900; line-height: 1.3; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, Arial, sans-serif;
+    background-color: #f4f7f5;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header {
+    background: #ffffff;
+    padding: 10px 12px 12px 12px;
+    text-align: center;
+    border-bottom: 3px solid #0d5c3e;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .bismillah {
+    font-size: 1.15rem;
+    color: #0d5c3e;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .title {
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: #9e1b1b;
+  }
+  .id-bar {
+    background: #ffffff;
+    margin: 8px 12px 0 12px;
+    padding: 7px 12px;
+    border: 2px solid #0d5c3e;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #063b27;
+  }
+  .id-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .copy-btn {
+    background: #f5d020;
+    color: #063b27;
+    border: 1.5px solid #0d5c3e;
+    padding: 3px 10px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .balance-val {
+    color: #9e1b1b;
+  }
+  .main-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 12px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 3px solid #0d5c3e;
+  }
+  .inputs-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .input-group label {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #0d5c3e;
+    margin-bottom: 6px;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 10px 8px;
+    border: 2px solid #0d5c3e;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    background: #ffffff;
+    color: #1a1a1a;
+  }
+  .input-group input:focus {
+    background: #f7fcf9;
+  }
+  .action-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0d5c3e;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(13, 92, 62, 0.25);
+  }
+  .action-btn:active {
+    transform: scale(0.98);
+  }
+  .action-btn:disabled {
+    opacity: 0.85;
+    cursor: not-allowed;
+  }
+  .result-box {
+    display: none;
+    background: #ffffff;
+    border: 2px solid #0d5c3e;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .result-names {
+    font-size: 1.05rem;
+    color: #0d5c3e;
+    font-weight: bold;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #d5e5dc;
+    padding-bottom: 6px;
+  }
+  .result-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #9e1b1b;
+    line-height: 1.65;
+  }
+  .roohani-subline {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.1rem;
+    color: #063b27;
+    font-weight: bold;
+  }
+  .info-msg {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #9e1b1b;
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+  }
+  .footer-wrapper {
+    background: #ffffff;
+    border-top: 3px solid #0d5c3e;
+    padding: 6px 8px;
+    user-select: none;
+  }
+  .footer-grid {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 76px;
+  }
+  .footer-side {
+    background: #fdf9e7;
+    border: 2px solid #e6c229;
+    border-radius: 10px;
+    padding: 4px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #0d5c3e;
+    min-width: 72px;
+    line-height: 1.35;
+  }
+  .footer-center {
+    flex: 1;
+    background: #ffffff;
+    border: 2px solid #0d5c3e;
+    border-radius: 10px;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 1.32;
+  }
+  .fc-name {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #063b27;
+  }
+  .fc-phone {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #9e1b1b;
+  }
+  .fc-email {
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #1a1a1a;
+  }
+  .fc-note {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #0d5c3e;
+  }
+  .secret-box {
+    display: none;
+    min-height: 76px;
+    background: #fdf9e7;
+    border: 2px solid #0d5c3e;
+    border-radius: 10px;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #9e1b1b;
+    letter-spacing: 2px;
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
-  <div class="tool-title">روحانی تشخیص</div>
-</header>
-
-<main>
-  <div class="status-bar">
-    <span id="balanceDisplay">بیلنس: ---</span>
-    <button class="code-btn" onclick="openModal()">کوڈ / لاگ ان</button>
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="title">روحانی تشخیص</div>
   </div>
 
-  <div class="card">
-    <label for="patientName">مریض کا نام</label>
-    <input type="text" id="patientName" placeholder="یہاں مریض کا نام لکھیں">
-
-    <label for="motherName">والدہ کا نام</label>
-    <input type="text" id="motherName" placeholder="یہاں والدہ کا نام لکھیں">
-
-    <button class="submit-btn" id="checkBtn" onclick="startTashkhees()">تشخیص کریں (49 پوائنٹس)</button>
+  <div class="id-bar">
+    <div class="id-box">
+      <span>شناختی کوڈ:</span>
+      <strong id="deviceIdText" dir="ltr">...</strong>
+      <button class="copy-btn" onclick="copyId()">کاپی</button>
+    </div>
+    <div>
+      <span>بیلنس: </span>
+      <strong id="balanceText" class="balance-val">---</strong>
+    </div>
   </div>
 
-  <div class="result-box" id="resultBox">
-    <div class="result-title" id="resTitle">نتیجہ</div>
-    <div class="result-text" id="resText">مریض اور والدہ کا نام لکھ کر بٹن دبائیں۔</div>
-  </div>
-</main>
+  <div class="main-container">
+    <div class="card">
+      <div class="inputs-row">
+        <div class="input-group">
+          <label for="sahilName">سائل کا نام</label>
+          <input type="text" id="sahilName" placeholder="نام لکھیں">
+        </div>
+        <div class="input-group">
+          <label for="motherName">والدہ کا نام</label>
+          <input type="text" id="motherName" placeholder="والدہ کا نام">
+        </div>
+      </div>
 
-<div class="modal" id="codeModal">
-  <div class="modal-content">
-    <h3 style="color:#1b5e20; margin-bottom:8px;">سبسکرپشن کوڈ درج کریں</h3>
-    <input type="text" id="subCodeInput" placeholder="اپنا کوڈ لکھیں" style="text-align:center; direction:ltr; text-transform:uppercase;">
-    <button class="submit-btn" onclick="saveCode()" style="padding:9px; font-size:16px;">محفوظ کریں</button>
-    <div style="margin-top:10px; font-size:12px; color:#555;">آپ کی ڈیوائس آئی ڈی:</div>
-    <div class="device-box" id="devIdBox"></div>
-    <a class="wa-btn" id="waLink" target="_blank">کوڈ حاصل کرنے کے لیے واٹس ایپ کریں</a>
-    <button onclick="closeModal()" style="margin-top:8px; background:#eee; border:none; padding:6px 14px; border-radius:6px; font-weight:800;">بند کریں</button>
-  </div>
-</div>
+      <button id="checkBtn" class="action-btn" onclick="startTashkhees()">تشخیص کریں</button>
 
-<footer>
-  <div class="f-box f-right">
-    <div>پیشکش</div>
-    <div>و</div>
-    <div>ترتیب</div>
+      <div id="infoMsg" class="info-msg"></div>
+
+      <div id="resultBox" class="result-box">
+        <div id="resultNames" class="result-names"></div>
+        <div id="resultText" class="result-text"></div>
+      </div>
+    </div>
   </div>
-  <div class="f-box f-center">
-    <div class="name">سید اعجاز قادری</div>
-    <div class="phone">923453232879</div>
-    <div class="email">S.Ajaz.apps@gmail.com</div>
-    <div class="note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+
+  <div class="footer-wrapper" id="footerArea">
+    <div class="footer-grid" id="footerNormal">
+      <div class="footer-side">
+        <span>پیشکش</span>
+        <span>و</span>
+        <span>ترتیب</span>
+      </div>
+      <div class="footer-center">
+        <div class="fc-name">سید اعجاز قادری</div>
+        <div class="fc-phone" dir="ltr">923453232879</div>
+        <div class="fc-email" dir="ltr">S.Ajaz.apps@gmail.com</div>
+        <div class="fc-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+      </div>
+      <div class="footer-side">
+        <span>دسمبر</span>
+        <span>2026</span>
+      </div>
+    </div>
+    <div class="secret-box" id="secretShumar"></div>
   </div>
-  <div class="f-box f-left">
-    <div>دسمبر</div>
-    <div>2026</div>
-  </div>
-</footer>
+
 <script>
-  const SCRIPT_URL = "https://google.com";
-  const COST_POINTS = 49;
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw94UOHvy7ntdR_ISrst914xUzwet1IyJsmOSvNzFfZ6Q_WFBOOQrYzBjBUv6JwcHAQ8g/exec";
+  let currentShumar = "";
+  let pressTimer = null;
+  let showingSecret = false;
 
-  function getDeviceId() {
-    let id = localStorage.getItem("ijaz_device_id");
+  function getOrCreateDeviceId() {
+    let id = localStorage.getItem("ijaz_tashkhees_id");
     if (!id) {
-      id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
-      localStorage.setItem("ijaz_device_id", id);
+      const randNum = Math.floor(100000 + Math.random() * 900000);
+      id = "IJZ-" + randNum;
+      localStorage.setItem("ijaz_tashkhees_id", id);
     }
+    document.getElementById("deviceIdText").innerText = id;
     return id;
   }
 
-  function getSavedCode() {
-    return (localStorage.getItem("ijaz_user_code") || "").trim().toUpperCase();
+  function copyId() {
+    const id = document.getElementById("deviceIdText").innerText;
+    navigator.clipboard.writeText(id);
+    const btn = document.querySelector(".copy-btn");
+    btn.innerText = "کاپی ہو گیا";
+    setTimeout(() => { btn.innerText = "کاپی"; }, 1500);
   }
 
-  function openModal() {
-    const devId = getDeviceId();
-    document.getElementById("devIdBox").innerText = devId;
-    document.getElementById("subCodeInput").value = getSavedCode();
-    const msg = encodeURIComponent("السلام علیکم سید اعجاز قادری صاحب! مجھے اعجازِ علوم (روحانی تشخیص) کے لیے سبسکرپشن کوڈ درکار ہے۔ میری ڈیوائس آئی ڈی: " + devId);
-    document.getElementById("waLink").href = "https://wa.me" + msg;
-    document.getElementById("codeModal").style.display = "flex";
-  }
-
-  function closeModal() {
-    document.getElementById("codeModal").style.display = "none";
-  }
-
-  function saveCode() {
-    const val = document.getElementById("subCodeInput").value.trim().toUpperCase();
-    localStorage.setItem("ijaz_user_code", val);
-    closeModal();
-    syncBalance();
-  }
-
-  async function syncBalance() {
-    const code = getSavedCode();
-    if (!code) {
-      document.getElementById("balanceDisplay").innerText = "بیلنس: کوڈ درج نہیں";
-      return;
-    }
+  async function syncInitialStatus() {
+    const deviceId = getOrCreateDeviceId();
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "sync", code: code, deviceId: getDeviceId() })
+        body: JSON.stringify({ deviceId: deviceId, action: "status" })
       });
       const data = await res.json();
-      if (data.status === "success") {
-        document.getElementById("balanceDisplay").innerText = "بیلنس: " + data.points;
-      } else {
-        document.getElementById("balanceDisplay").innerText = "کوڈ غیر فعال";
+      if (data && typeof data.balance !== "undefined") {
+        document.getElementById("balanceText").innerText = data.balance + " روپے";
       }
     } catch (e) {
-      document.getElementById("balanceDisplay").innerText = "بیلنس: ---";
+      document.getElementById("balanceText").innerText = "0 روپے";
     }
   }
 
-  const abjadMap = {
-    'ا':1,'آ':1,'أ':1,'إ':1,'ب':2,'پ':2,'ج':3,'چ':3,'د':4,'ڈ':4,'ہ':5,'ھ':5,'ۃ':5,'و':6,'ز':7,'ژ':7,'ح':8,'ط':9,'ی':10,'ے':10,'ئ':10,
-    'ک':20,'گ':20,'ل':30,'م':40,'ن':50,'ں':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ڑ':200,'ش':300,'ت':400,'ٹ':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000
-  };
+  function normalizeText(str) {
+    return str.trim().replace(/\s+/g, " ");
+  }
 
-  function calcAbjad(str) {
-    let sum = 0;
-    for (let ch of str) {
-      if (abjadMap[ch]) sum += abjadMap[ch];
+  function getCachedResult(key) {
+    const raw = localStorage.getItem("tashkhees_cache_" + key);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      const now = Date.now();
+      const twentyFourHours = 24 * 60 * 60 * 1000;
+      if (now - parsed.timestamp < twentyFourHours) {
+        return parsed;
+      } else {
+        localStorage.removeItem("tashkhees_cache_" + key);
+        return null;
+      }
+    } catch (e) {
+      return null;
     }
-    return sum;
   }
 
-  function getRem(num, mod) {
-    let r = num % mod;
-    return r === 0 ? mod : r;
+  function saveCachedResult(key, hukm, shumar) {
+    const obj = {
+      hukm: hukm,
+      shumar: shumar,
+      timestamp: Date.now()
+    };
+    localStorage.setItem("tashkhees_cache_" + key, JSON.stringify(obj));
   }
 
-  function generateSixthHouseCode(pName, mName) {
-    const pVal = calcAbjad(pName);
-    const mVal = calcAbjad(mName);
-    const total = pVal + mVal;
-
-    const u1 = [getRem(pVal, 2), getRem(mVal, 2), getRem(total, 2), getRem(pVal + 1, 2)];
-    const u2 = [getRem(mVal + 1, 2), getRem(total + 1, 2), getRem(pVal + 2, 2), getRem(mVal + 2, 2)];
-    const u3 = [getRem(total + 2, 2), getRem(pVal + 3, 2), getRem(mVal + 3, 2), getRem(total + 3, 2)];
-    const u4 = [getRem(pVal + 4, 2), getRem(mVal + 4, 2), getRem(total + 4, 2), getRem(pVal + mVal + 5, 2)];
-
-    const b2 = [u1[1], u2[1], u3[1], u4[1]];
-    return b2.join("");
+  function formatHukmHTML(rawHukm) {
+    const text = String(rawHukm || "").trim();
+    if (text.includes("(روحانی معاملہ)")) {
+      const mainPart = text.replace("(روحانی معاملہ)", "").trim();
+      return `<div>${mainPart}</div><div class="roohani-subline">(روحانی معاملہ)</div>`;
+    }
+    if (text.includes("روحانی معاملہ")) {
+      const parts = text.split("روحانی معاملہ");
+      const mainPart = parts[0].trim();
+      const tailPart = parts[1] ? parts[1].trim() : "";
+      return `<div>${mainPart}</div><div class="roohani-subline">روحانی معاملہ ${tailPart}</div>`;
+    }
+    return `<div>${text}</div>`;
   }
 
   async function startTashkhees() {
-    const pName = document.getElementById("patientName").value.trim();
-    const mName = document.getElementById("motherName").value.trim();
+    const sName = normalizeText(document.getElementById("sahilName").value);
+    const mName = normalizeText(document.getElementById("motherName").value);
+    const infoMsg = document.getElementById("infoMsg");
+    const resultBox = document.getElementById("resultBox");
     const btn = document.getElementById("checkBtn");
-    const resTitle = document.getElementById("resTitle");
-    const resText = document.getElementById("resText");
 
-    if (!pName || !mName) {
-      resTitle.innerText = "توجہ فرمائیں";
-      resText.innerText = "براہِ کرم مریض اور والدہ دونوں کے نام درج کریں۔";
-      return;
-    }
+    infoMsg.style.display = "none";
+    resultBox.style.display = "none";
+    resetFooter();
 
-    const code = getSavedCode();
-    if (!code) {
-      openModal();
+    if (!sName || !mName) {
+      infoMsg.innerText = "براہ کرم سائل کا نام اور والدہ کا نام دونوں درج کریں۔";
+      infoMsg.style.display = "block";
       return;
     }
 
     btn.disabled = true;
-    resTitle.innerText = "";
-    resText.innerText = "براہِ کرم انتظار کیجیے...";
+    btn.innerText = "انتظار کیجیے...";
 
-    const lockKey = "tashkhees6_" + pName + "_" + mName;
-    const savedRaw = localStorage.getItem(lockKey);
-    const now = Date.now();
-    const twentyFourHours = 24 * 60 * 60 * 1000;
+    const cacheKey = sName + "_" + mName;
+    const cached = getCachedResult(cacheKey);
+    const deviceId = getOrCreateDeviceId();
 
-    if (savedRaw) {
-      const savedObj = JSON.parse(savedRaw);
-      if (now - savedObj.time < twentyFourHours) {
-        setTimeout(() => {
-          resTitle.innerText = pName + " / " + mName;
-          resText.innerText = savedObj.hukm;
-          btn.disabled = false;
-        }, 1800);
-        return;
-      }
+    const waitTwoSeconds = new Promise(resolve => setTimeout(resolve, 2000));
+
+    if (cached) {
+      await waitTwoSeconds;
+      showFinalResult(sName, mName, cached.hukm, cached.shumar);
+      btn.disabled = false;
+      btn.innerText = "تشخیص کریں";
+      return;
     }
 
-    const shaklCode = generateSixthHouseCode(pName, mName);
-
     try {
-      const response = await fetch(SCRIPT_URL, {
+      const fetchPromise = fetch(SCRIPT_URL, {
         method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "getTashkhees6",
-          code: code,
-          deviceId: getDeviceId(),
-          cost: COST_POINTS,
-          shaklCode: shaklCode,
-          ummahat: pName + " / " + mName
-        })
-      });
-      const data = await response.json();
+        body: JSON.stringify({ deviceId: deviceId, action: "check" })
+      }).then(r => r.json());
+
+      const [_, data] = await Promise.all([waitTwoSeconds, fetchPromise]);
+
+      if (data && typeof data.balance !== "undefined") {
+        document.getElementById("balanceText").innerText = data.balance + " روپے";
+      }
+
       if (data.status === "success") {
-        localStorage.setItem(lockKey, JSON.stringify({ time: now, hukm: data.hukm }));
-        resTitle.innerText = pName + " / " + mName;
-        resText.innerText = data.hukm;
-        document.getElementById("balanceDisplay").innerText = "بیلنس: " + data.points;
+        saveCachedResult(cacheKey, data.hukm, data.shumar);
+        showFinalResult(sName, mName, data.hukm, data.shumar);
       } else {
-        resTitle.innerText = "اطلاع";
-        resText.innerText = data.message;
+        infoMsg.innerText = data.message || "تشخیص مکمل نہ ہو سکی، دوبارہ کوشش کریں۔";
+        infoMsg.style.display = "block";
       }
     } catch (err) {
-      resTitle.innerText = "رابطہ منقطع";
-      resText.innerText = "انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔";
-    } finally {
-      btn.disabled = false;
+      infoMsg.innerText = "انٹرنیٹ رابطے میں خلل ہے، براہ کرم دوبارہ کوشش کریں۔";
+      infoMsg.style.display = "block";
+    }
+
+    btn.disabled = false;
+    btn.innerText = "تشخیص کریں";
+  }
+
+  function showFinalResult(sName, mName, hukm, shumar) {
+    currentShumar = shumar || "";
+    document.getElementById("resultNames").innerText = sName + " / " + mName;
+    document.getElementById("resultText").innerHTML = formatHukmHTML(hukm);
+    document.getElementById("resultBox").style.display = "block";
+  }
+
+  const footerArea = document.getElementById("footerArea");
+  const footerNormal = document.getElementById("footerNormal");
+  const secretShumar = document.getElementById("secretShumar");
+
+  function resetFooter() {
+    showingSecret = false;
+    secretShumar.style.display = "none";
+    footerNormal.style.display = "flex";
+  }
+
+  function startHold(e) {
+    if (showingSecret) {
+      resetFooter();
+      return;
+    }
+    if (!currentShumar) return;
+    pressTimer = setTimeout(() => {
+      showingSecret = true;
+      footerNormal.style.display = "none";
+      secretShumar.innerText = currentShumar;
+      secretShumar.style.display = "flex";
+    }, 2000);
+  }
+
+  function cancelHold() {
+    if (pressTimer) {
+      clearTimeout(pressTimer);
+      pressTimer = null;
     }
   }
 
-  window.onload = syncBalance;
+  footerArea.addEventListener("touchstart", startHold, { passive: true });
+  footerArea.addEventListener("touchend", cancelHold);
+  footerArea.addEventListener("touchcancel", cancelHold);
+  footerArea.addEventListener("mousedown", startHold);
+  footerArea.addEventListener("mouseup", cancelHold);
+  footerArea.addEventListener("mouseleave", cancelHold);
+
+  window.onload = syncInitialStatus;
 </script>
 </body>
 </html>
