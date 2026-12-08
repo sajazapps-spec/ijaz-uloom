@@ -1,18 +1,9 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
- <!-- Google tag (gtag.js) -->
-<script async src="https://googletagmanager.com/gtag/js?id=G-31BM2YRY6S"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-31BM2YRY6S');
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>اعجازِ علوم</title>
+<title>آستانہ عالیہ قادریہ</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -57,49 +48,6 @@
     max-width: 720px;
     width: 100%;
     margin: 0 auto;
-  }
-  .account-box {
-    background: #ffffff;
-    border: 2px solid #147a3d;
-    border-radius: 12px;
-    padding: 10px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-  }
-  .account-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .account-row input {
-    flex: 1;
-    padding: 10px 8px;
-    font-size: 16px;
-    font-weight: bold;
-    border: 1.5px solid #99b8a3;
-    border-radius: 8px;
-    text-align: center;
-    direction: ltr;
-    min-width: 0;
-  }
-  .account-row button {
-    background: #0b4f26;
-    color: #ffffff;
-    border: none;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: bold;
-    border-radius: 8px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .status-bar {
-    margin-top: 8px;
-    font-size: 13.5px;
-    font-weight: bold;
-    color: #0b4f26;
-    text-align: center;
   }
   .search-box {
     margin-bottom: 12px;
@@ -227,19 +175,11 @@
 
 <header>
   <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
-  <h1>اعجازِ علوم</h1>
-  <p>مجرب طلسمات، نقوش اور وظائف کا مستند ڈیجیٹل مرکز</p>
+  <h1>آستانہ عالیہ قادریہ</h1>
+  <p>مجرب طلسمات، نقوش، الواح و وظائف کا ڈیجیٹل روحانی مرکز</p>
 </header>
 
 <div class="main-scroll">
-  <div class="account-box">
-    <div class="account-row">
-      <input type="password" id="userCode" placeholder="سبسکرپشن کوڈ درج کریں" autocomplete="off">
-      <button onclick="syncAccount()">تصدیق / لاگ ان</button>
-    </div>
-    <div class="status-bar" id="statusBar">کوڈ درج کر کے اپنا بیلنس اور محفوظ ڈیٹا چیک کریں</div>
-  </div>
-
   <div class="search-box">
     <input type="text" id="searchInput" onkeyup="filterTools()" placeholder="ٹول تلاش کریں">
   </div>
@@ -271,71 +211,24 @@
 </footer>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpBCqpCf96KjRF4tJ3a7nYIRwLFyZ5kPCOvsMq9e29Lfxo2cqwN6dUMjw33YEAi_E/exec";
 const MAX_TOOLS = 786;
 
-function getDeviceId() {
-  let id = localStorage.getItem("ijaz_device_id");
-  if (!id) {
-    id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
-    localStorage.setItem("ijaz_device_id", id);
-  }
-  return id;
-}
-
-window.onload = async function() {
-  document.getElementById("userCode").value = "";
-  const savedCode = localStorage.getItem("ijaz_user_code");
-  if (savedCode) {
-    syncAccount(true, savedCode);
-  }
+window.onload = function() {
   discoverActiveTools();
 };
-
-async function syncAccount(silent = false, storedCode = "") {
-  const inputEl = document.getElementById("userCode");
-  const codeToUse = storedCode || inputEl.value.trim().toUpperCase();
-  const statusBar = document.getElementById("statusBar");
-  if (!codeToUse) {
-    if (!silent) statusBar.innerText = "براہِ کرم اپنا کوڈ درج کریں۔";
-    return;
-  }
-  statusBar.innerText = "رابطہ ہو رہا ہے، انتظار فرمائیں...";
-  try {
-    const res = await fetch(SCRIPT_URL, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "sync",
-        code: codeToUse,
-        deviceId: getDeviceId()
-      })
-    });
-    const data = await res.json();
-    if (data.status === "success") {
-      localStorage.setItem("ijaz_user_code", codeToUse);
-      inputEl.value = "";
-      if (data.customAbjad) localStorage.setItem("ijaz_custom_abjad", data.customAbjad);
-      if (data.unlockedWazaif) localStorage.setItem("ijaz_unlocked_wazaif", data.unlockedWazaif);
-      statusBar.innerHTML = "خوش آمدید: " + data.name + " | بیلنس: <span style='color:#b32400;'>" + data.points + "</span>";
-    } else {
-      inputEl.value = "";
-      statusBar.innerHTML = "<span style='color:#b32400;'>" + data.message + "</span>";
-    }
-  } catch (e) {
-    statusBar.innerText = "انٹرنیٹ یا سرور سے رابطہ نہیں ہو سکا۔";
-  }
-}
 
 async function discoverActiveTools() {
   const grid = document.getElementById("toolsGrid");
   const loadingMsg = document.getElementById("loadingMsg");
   let foundAny = false;
+  let consecutiveMisses = 0;
 
   for (let i = 1; i <= MAX_TOOLS; i++) {
     const fileName = "tool" + i + ".html";
     try {
       const resp = await fetch(fileName);
       if (resp.ok) {
+        consecutiveMisses = 0;
         const htmlText = await resp.text();
         const titleMatch = htmlText.match(/<title>(.*?)<\/title>/i);
         const toolTitle = titleMatch ? titleMatch[1] : ("ٹول نمبر " + i);
@@ -353,10 +246,12 @@ async function discoverActiveTools() {
         card.innerHTML = `<span>${toolTitle}</span><span class="tool-badge">${badgeText}</span>`;
         grid.appendChild(card);
       } else {
-        if (i > 15) break;
+        consecutiveMisses++;
+        if (i > 20 && consecutiveMisses >= 10) break;
       }
     } catch (err) {
-      if (i > 15) break;
+      consecutiveMisses++;
+      if (i > 20 && consecutiveMisses >= 10) break;
     }
   }
 
