@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>روحانی تشخیص - آستانہ عالیہ قادریہ</title>
+<title>روحانی تشخیص</title>
 <style>
   * {
     box-sizing: border-box;
@@ -16,7 +16,7 @@
     width: 100%;
     overflow: hidden;
     font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, Arial, sans-serif;
-    background: #f4f7f5;
+    background: #ffffff;
     color: #1a1a1a;
     display: flex;
     flex-direction: column;
@@ -27,6 +27,7 @@
     padding: 8px 10px 6px 10px;
     text-align: center;
     border-bottom: 2px solid #0d5c3e;
+    flex-shrink: 0;
   }
   .bismillah {
     font-size: 1.05rem;
@@ -37,87 +38,78 @@
   .title {
     font-size: 1.35rem;
     font-weight: bold;
-    color: #9e1b1b;
+    color: #a31616;
   }
   .id-bar {
-    background: #e9f2ed;
-    padding: 6px 10px;
+    background: #f4faf7;
+    padding: 5px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.85rem;
-    border-bottom: 1px solid #c5dcd0;
-    color: #063b27;
-    font-weight: bold;
+    font-size: 0.82rem;
+    border-bottom: 1px solid #cce3d8;
+    flex-shrink: 0;
   }
   .id-box {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .copy-btn {
     background: #0d5c3e;
     color: #ffffff;
     border: none;
-    padding: 3px 8px;
-    border-radius: 5px;
+    padding: 2px 7px;
+    border-radius: 4px;
     font-weight: bold;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     cursor: pointer;
   }
   .tabs-bar {
     display: flex;
-    background: #dcebe3;
-    padding: 4px 10px;
     gap: 8px;
-    border-bottom: 1px solid #c5dcd0;
+    padding: 8px 12px 2px 12px;
+    flex-shrink: 0;
   }
   .tab-btn {
     flex: 1;
-    padding: 8px;
-    border: none;
+    padding: 7px;
     border-radius: 8px;
+    border: 2px solid #0d5c3e;
     font-size: 0.95rem;
     font-weight: bold;
     cursor: pointer;
-    background: transparent;
-    color: #063b27;
+    background: #ffffff;
+    color: #0d5c3e;
   }
   .tab-btn.active {
     background: #0d5c3e;
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
   }
   .main-container {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 10px 12px;
+    padding: 8px 12px;
     overflow: hidden;
-  }
-  .tab-panel {
-    display: none;
-    width: 100%;
-    height: 100%;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .tab-panel.active {
-    display: flex;
   }
   .card {
     background: #ffffff;
     color: #1a1a1a;
-    border-radius: 14px;
-    padding: 14px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 12px;
     border: 2px solid #0d5c3e;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
   .inputs-row {
     display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .input-group {
     flex: 1;
@@ -125,206 +117,237 @@
     flex-direction: column;
   }
   .input-group label {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: bold;
-    color: #063b27;
-    margin-bottom: 4px;
+    color: #0d5c3e;
+    margin-bottom: 3px;
     text-align: center;
   }
   .input-group input {
     width: 100%;
-    padding: 10px 8px;
+    padding: 8px 6px;
     border: 2px solid #0d5c3e;
     border-radius: 8px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: bold;
     text-align: center;
     outline: none;
     background: #f9fbfa;
-    color: #111111;
   }
   .input-group input:focus {
-    border-color: #9e1b1b;
+    border-color: #a31616;
     background: #ffffff;
+  }
+  .erase-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .erase-btn {
+    flex: 1;
+    padding: 7px 6px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .erase-btn:active {
+    transform: scale(0.98);
+  }
+  .btn-backspace {
+    background: #0d47a1;
+  }
+  .btn-clear {
+    background: #b71c1c;
   }
   .action-btn {
     width: 100%;
-    padding: 12px;
+    padding: 10px;
     background: #0d5c3e;
     color: #ffffff;
     border: none;
-    border-radius: 10px;
-    font-size: 1.15rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(13, 92, 62, 0.25);
-    transition: background 0.2s;
   }
   .action-btn.waiting {
     background: #b71c1c;
     color: #ffffff;
+  }
+  .action-btn:disabled {
     cursor: not-allowed;
   }
-  .hadiya-note {
+  .fee-note {
     text-align: center;
     color: #b71c1c;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: bold;
-    margin-top: 8px;
+    margin-top: 5px;
   }
   .result-box {
     display: none;
-    background: #f7fbf9;
-    border: 2px dashed #0d5c3e;
-    border-radius: 12px;
-    padding: 12px;
+    background: #f4faf7;
+    border: 1.5px dashed #0d5c3e;
+    border-radius: 10px;
+    padding: 10px;
     text-align: center;
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .result-names {
-    font-size: 0.95rem;
-    color: #063b27;
+    font-size: 0.9rem;
+    color: #0d5c3e;
     font-weight: bold;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     border-bottom: 1px solid #cce3d8;
-    padding-bottom: 4px;
+    padding-bottom: 3px;
   }
   .result-text {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: bold;
-    color: #9e1b1b;
-    line-height: 1.65;
+    color: #a31616;
+    line-height: 1.55;
   }
-  .ruhani-line {
+  .roohani-line {
     display: block;
-    margin-top: 4px;
-    color: #063b27;
-    font-size: 1rem;
+    margin-top: 3px;
+    font-size: 0.95rem;
+    color: #0d5c3e;
   }
   .info-msg {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: bold;
     color: #b71c1c;
     text-align: center;
     margin-top: 8px;
     display: none;
   }
-  .record-card {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 12px;
-    border: 2px solid #0d5c3e;
-    display: flex;
-    flex-direction: column;
-    max-height: 100%;
-  }
   .record-summary {
-    background: #e9f2ed;
-    padding: 8px 10px;
-    border-radius: 8px;
     display: flex;
     justify-content: space-between;
-    font-size: 0.88rem;
+    background: #f4faf7;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid #cce3d8;
+    font-size: 0.85rem;
     font-weight: bold;
-    color: #063b27;
     margin-bottom: 8px;
-    border: 1px solid #c5dcd0;
+    flex-shrink: 0;
   }
   .record-list {
-    overflow-y: auto;
     flex: 1;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
     padding-left: 2px;
   }
   .record-item {
     background: #f9fbfa;
     border: 1px solid #cce3d8;
-    border-right: 4px solid #0d5c3e;
     border-radius: 8px;
     padding: 8px 10px;
-    font-size: 0.88rem;
+    text-align: right;
   }
   .record-item-top {
     display: flex;
     justify-content: space-between;
+    font-size: 0.85rem;
     font-weight: bold;
-    color: #063b27;
+    color: #0d5c3e;
     margin-bottom: 3px;
   }
   .record-item-hukm {
-    color: #9e1b1b;
+    font-size: 0.92rem;
     font-weight: bold;
+    color: #a31616;
+    line-height: 1.45;
   }
   .empty-record {
     text-align: center;
     color: #666666;
-    padding: 20px 10px;
-    font-size: 0.95rem;
-    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 20px 0;
   }
   .footer {
     background: #ffffff;
+    padding: 6px 8px;
     border-top: 2px solid #0d5c3e;
+    user-select: none;
+    flex-shrink: 0;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-grid {
+    width: 100%;
     display: flex;
     align-items: stretch;
-    user-select: none;
-    min-height: 76px;
+    justify-content: space-between;
+    gap: 6px;
   }
   .footer-side {
-    width: 24%;
     background: #fdf6e2;
+    border: 1.5px solid #d4af37;
+    border-radius: 8px;
+    padding: 4px 8px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: bold;
-    color: #5c4308;
-    padding: 4px;
-    line-height: 1.3;
+    color: #4a3b0c;
+    min-width: 66px;
+    text-align: center;
+    line-height: 1.25;
   }
   .footer-center {
     flex: 1;
-    border-right: 1px solid #e0d3b0;
-    border-left: 1px solid #e0d3b0;
+    background: #ffffff;
+    border: 1.5px solid #0d5c3e;
+    border-radius: 8px;
+    padding: 4px 6px;
+    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 4px 6px;
-    font-size: 0.78rem;
-    line-height: 1.35;
+    line-height: 1.3;
   }
-  .footer-name {
-    color: #9e1b1b;
+  .fc-name {
+    font-size: 0.85rem;
     font-weight: bold;
-    font-size: 0.9rem;
+    color: #0d5c3e;
   }
-  .footer-contact {
-    color: #111111;
+  .fc-num {
+    font-size: 0.8rem;
     font-weight: bold;
-    direction: ltr;
+    color: #b71c1c;
   }
-  .footer-note {
-    color: #d00000;
-    font-weight: 900;
-    font-size: 0.84rem;
-    margin-top: 2px;
+  .fc-email {
+    font-size: 0.74rem;
+    font-weight: bold;
+    color: #1a1a1a;
   }
-  .secret-box {
+  .fc-note {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #d50000;
+  }
+  .secret-shumar {
     display: none;
-    width: 100%;
-    background: #063b27;
-    color: #f7d96e;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: bold;
-    letter-spacing: 2px;
+    color: #a31616;
+    text-align: center;
+    width: 100%;
   }
 </style>
 </head>
@@ -343,98 +366,96 @@
     </div>
     <div>
       <span>بیلنس: </span>
-      <strong id="balanceText" style="color:#9e1b1b;">0 روپے</strong>
+      <strong id="balanceText" style="color:#a31616;">0 روپے</strong>
     </div>
   </div>
 
   <div class="tabs-bar">
-    <button id="tabBtnTashkhees" class="tab-btn active" onclick="switchTab('tashkhees')">تشخیص</button>
+    <button id="tabBtnCheck" class="tab-btn active" onclick="switchTab('check')">تشخیص</button>
     <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')">آج کا ریکارڈ</button>
   </div>
 
   <div class="main-container">
-    <div id="panelTashkhees" class="tab-panel active">
-      <div class="card">
-        <div class="inputs-row">
-          <div class="input-group">
-            <label for="sahilName">سائل کا نام</label>
-            <input type="text" id="sahilName" placeholder="نام لکھیں">
-          </div>
-          <div class="input-group">
-            <label for="motherName">والدہ کا نام</label>
-            <input type="text" id="motherName" placeholder="والدہ کا نام">
-          </div>
+    <div id="viewCheck" class="card">
+      <div class="inputs-row">
+        <div class="input-group">
+          <label for="sahilName">سائل کا نام</label>
+          <input type="text" id="sahilName" placeholder="نام لکھیں" onfocus="activeInputId='sahilName'">
         </div>
-
-        <button id="checkBtn" class="action-btn" onclick="startTashkhees()">تشخیص کریں</button>
-        <div class="hadiya-note">(فی تشخیص ہدیہ 99 روپے)</div>
-
-        <div id="infoMsg" class="info-msg"></div>
-
-        <div id="resultBox" class="result-box">
-          <div id="resultNames" class="result-names"></div>
-          <div id="resultText" class="result-text"></div>
+        <div class="input-group">
+          <label for="motherName">والدہ کا نام</label>
+          <input type="text" id="motherName" placeholder="والدہ کا نام" onfocus="activeInputId='motherName'">
         </div>
+      </div>
+
+      <div class="erase-row">
+        <button type="button" class="erase-btn btn-backspace" onclick="eraseOneChar()">ایک حرف مٹائیں ⌫</button>
+        <button type="button" class="erase-btn btn-clear" onclick="clearAllInputs()">مکمل صاف کریں</button>
+      </div>
+
+      <button id="checkBtn" class="action-btn" onclick="startTashkhees()">تشخیص کریں</button>
+      <div class="fee-note">(فی تشخیص ہدیہ 99 روپے)</div>
+
+      <div id="infoMsg" class="info-msg"></div>
+
+      <div id="resultBox" class="result-box">
+        <div id="resultNames" class="result-names"></div>
+        <div id="resultText" class="result-text"></div>
       </div>
     </div>
 
-    <div id="panelRecord" class="tab-panel">
-      <div class="record-card">
-        <div class="record-summary">
-          <span>کل تشخیصات: <strong id="recTotalCount">0</strong></span>
-          <span>کل خرچ: <strong id="recTotalSpent" style="color:#9e1b1b;">0 روپے</strong></span>
-        </div>
-        <div id="recordList" class="record-list"></div>
+    <div id="viewRecord" class="card" style="display:none;">
+      <div class="record-summary">
+        <span>کل تشخیصات: <strong id="recTotalCount" style="color:#0d5c3e;">0</strong></span>
+        <span>کل خرچ: <strong id="recTotalSpent" style="color:#a31616;">0 روپے</strong></span>
       </div>
+      <div id="recordList" class="record-list"></div>
     </div>
   </div>
 
   <div class="footer" id="footerArea">
-    <div id="footerNormal" style="display:flex; width:100%;">
+    <div id="footerNormal" class="footer-grid">
       <div class="footer-side">
-        <span>پیشکش</span>
-        <span>و</span>
-        <span>ترتیب</span>
+        <div>پیشکش</div>
+        <div>و</div>
+        <div>ترتیب</div>
       </div>
       <div class="footer-center">
-        <div class="footer-name">سید اعجاز قادری</div>
-        <div class="footer-contact">923453232879</div>
-        <div class="footer-contact">S.Ajaz.apps@gmail.com</div>
-        <div class="footer-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+        <div class="fc-name">سید اعجاز قادری</div>
+        <div class="fc-num" dir="ltr">923453232879</div>
+        <div class="fc-email" dir="ltr">S.Ajaz.apps@gmail.com</div>
+        <div class="fc-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
       </div>
       <div class="footer-side">
-        <span>دسمبر</span>
-        <span>2026</span>
+        <div>دسمبر</div>
+        <div>2026</div>
       </div>
     </div>
-    <div id="secretBox" class="secret-box"></div>
+    <div id="secretShumar" class="secret-shumar"></div>
   </div>
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw94UOHvy7ntdR_ISrst914xUzwet1IyJsmOSvNzFfZ6Q_WFBOOQrYzBjBUv6JwcHAQ8g/exec";
-  const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
   let currentShumar = "";
   let pressTimer = null;
   let showingSecret = false;
+  let activeInputId = "sahilName";
 
-  function switchTab(tabName) {
-    const btnT = document.getElementById("tabBtnTashkhees");
-    const btnR = document.getElementById("tabBtnRecord");
-    const panT = document.getElementById("panelTashkhees");
-    const panR = document.getElementById("panelRecord");
-
-    if (tabName === "tashkhees") {
-      btnT.classList.add("active");
-      btnR.classList.remove("active");
-      panT.classList.add("active");
-      panR.classList.remove("active");
-    } else {
-      btnR.classList.add("active");
-      btnT.classList.remove("active");
-      panR.classList.add("active");
-      panT.classList.remove("active");
-      renderDailyRecords();
+  function eraseOneChar() {
+    const inp = document.getElementById(activeInputId) || document.getElementById("sahilName");
+    if (inp && inp.value.length > 0) {
+      inp.value = inp.value.slice(0, -1);
     }
+    inp.focus();
+  }
+
+  function clearAllInputs() {
+    document.getElementById("sahilName").value = "";
+    document.getElementById("motherName").value = "";
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("infoMsg").style.display = "none";
+    activeInputId = "sahilName";
+    document.getElementById("sahilName").focus();
   }
 
   function getOrCreateDeviceId() {
@@ -448,10 +469,18 @@
     return id;
   }
 
-  function updateBalanceDisplay(val) {
-    const num = Number(val) || 0;
-    localStorage.setItem("ijaz_saved_balance", String(num));
-    document.getElementById("balanceText").innerText = num + " روپے";
+  function loadLocalBalance() {
+    const bal = localStorage.getItem("ijaz_tashkhees_bal");
+    if (bal !== null) {
+      document.getElementById("balanceText").innerText = bal + " روپے";
+    } else {
+      document.getElementById("balanceText").innerText = "0 روپے";
+    }
+  }
+
+  function saveLocalBalance(bal) {
+    localStorage.setItem("ijaz_tashkhees_bal", String(bal));
+    document.getElementById("balanceText").innerText = bal + " روپے";
   }
 
   function copyId() {
@@ -462,110 +491,138 @@
     setTimeout(() => { btn.innerText = "کاپی"; }, 1500);
   }
 
-  async function initAppOnce() {
+  async function registerOnceInLifetime() {
     const deviceId = getOrCreateDeviceId();
-    const savedBal = localStorage.getItem("ijaz_saved_balance");
-    if (savedBal !== null) {
-      document.getElementById("balanceText").innerText = savedBal + " روپے";
+    loadLocalBalance();
+    const alreadyRegistered = localStorage.getItem("ijaz_tashkhees_reg_done");
+    if (alreadyRegistered === "yes") {
+      return;
     }
-
-    cleanOldRecords();
-
-    const isRegistered = localStorage.getItem("ijaz_lifetime_registered");
-    if (!isRegistered) {
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({ deviceId: deviceId, action: "status" })
-        });
-        const data = await res.json();
-        if (data && typeof data.balance !== "undefined") {
-          updateBalanceDisplay(data.balance);
-          localStorage.setItem("ijaz_lifetime_registered", "true");
-        }
-      } catch (e) {}
-    }
-  }
-
-  function normalizeText(str) {
-    return str.trim().replace(/\s+/g, " ");
-  }
-
-  function getRecordsList() {
     try {
-      const raw = localStorage.getItem("ijaz_24h_records");
-      if (!raw) return [];
-      const arr = JSON.parse(raw);
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ deviceId: deviceId, action: "status" })
+      });
+      const data = await res.json();
+      if (data && typeof data.balance !== "undefined") {
+        saveLocalBalance(data.balance);
+        localStorage.setItem("ijaz_tashkhees_reg_done", "yes");
+      }
+    } catch (e) {}
+  }
+
+  function switchTab(tab) {
+    const btnCheck = document.getElementById("tabBtnCheck");
+    const btnRecord = document.getElementById("tabBtnRecord");
+    const viewCheck = document.getElementById("viewCheck");
+    const viewRecord = document.getElementById("viewRecord");
+
+    if (tab === "check") {
+      btnCheck.classList.add("active");
+      btnRecord.classList.remove("active");
+      viewCheck.style.display = "flex";
+      viewRecord.style.display = "none";
+    } else {
+      btnRecord.classList.add("active");
+      btnCheck.classList.remove("active");
+      viewCheck.style.display = "none";
+      viewRecord.style.display = "flex";
+      renderDailyRecords();
+    }
+  }
+
+  function getValidRecords() {
+    const raw = localStorage.getItem("ijaz_daily_records");
+    if (!raw) return [];
+    try {
+      const list = JSON.parse(raw);
       const now = Date.now();
-      return arr.filter(item => (now - item.timestamp) < TWENTY_FOUR_HOURS);
+      const twentyFourHours = 24 * 60 * 60 * 1000;
+      const valid = list.filter(item => (now - item.timestamp) < twentyFourHours);
+      if (valid.length !== list.length) {
+        localStorage.setItem("ijaz_daily_records", JSON.stringify(valid));
+      }
+      return valid;
     } catch (e) {
       return [];
     }
   }
 
-  function cleanOldRecords() {
-    const valid = getRecordsList();
-    localStorage.setItem("ijaz_24h_records", JSON.stringify(valid));
-  }
-
-  function findCachedRecord(sName, mName) {
-    const list = getRecordsList();
-    return list.find(item => item.sName === sName && item.mName === mName) || null;
-  }
-
-  function saveNewRecord(sName, mName, hukm, shumar) {
-    const list = getRecordsList();
+  function addDailyRecord(sName, mName, hukm) {
+    const list = getValidRecords();
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
     list.unshift({
       sName: sName,
       mName: mName,
       hukm: hukm,
-      shumar: shumar,
-      fee: 99,
+      time: timeStr,
       timestamp: Date.now()
     });
-    localStorage.setItem("ijaz_24h_records", JSON.stringify(list));
+    localStorage.setItem("ijaz_daily_records", JSON.stringify(list));
+  }
+
+  function formatHukmHTML(hukmText) {
+    if (!hukmText) return "";
+    return hukmText.replace(/(\(?روحانی معاملہ\)?)/g, '<span class="roohani-line">$1</span>');
   }
 
   function renderDailyRecords() {
-    const list = getRecordsList();
-    localStorage.setItem("ijaz_24h_records", JSON.stringify(list));
-
+    const list = getValidRecords();
     const container = document.getElementById("recordList");
-    const countEl = document.getElementById("recTotalCount");
-    const spentEl = document.getElementById("recTotalSpent");
-
-    countEl.innerText = list.length;
-    spentEl.innerText = (list.length * 99) + " روپے";
+    document.getElementById("recTotalCount").innerText = list.length;
+    document.getElementById("recTotalSpent").innerText = (list.length * 99) + " روپے";
 
     if (list.length === 0) {
       container.innerHTML = '<div class="empty-record">گزشتہ 24 گھنٹوں میں کوئی تشخیص نہیں کی گئی۔</div>';
       return;
     }
 
-    container.innerHTML = list.map(item => {
-      const d = new Date(item.timestamp);
-      const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-      return `
+    let html = "";
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      html += `
         <div class="record-item">
           <div class="record-item-top">
             <span>${item.sName} / ${item.mName}</span>
-            <span dir="ltr" style="font-size:0.78rem; color:#555;">${timeStr}</span>
+            <span dir="ltr" style="font-size:0.75rem;color:#555;">${item.time}</span>
           </div>
-          <div class="record-item-hukm">${item.hukm}</div>
+          <div class="record-item-hukm">${formatHukmHTML(item.hukm)}</div>
         </div>
       `;
-    }).join("");
+    }
+    container.innerHTML = html;
   }
 
-  function formatHukmHtml(rawHukm) {
-    let text = String(rawHukm || "").trim();
-    if (text.includes("(روحانی معاملہ)")) {
-      return text.replace("(روحانی معاملہ)", '<span class="ruhani-line">(روحانی معاملہ)</span>');
+  function normalizeText(str) {
+    return str.trim().replace(/\s+/g, " ");
+  }
+
+  function getCachedResult(key) {
+    const raw = localStorage.getItem("tashkhees_cache_" + key);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      const now = Date.now();
+      const twentyFourHours = 24 * 60 * 60 * 1000;
+      if (now - parsed.timestamp < twentyFourHours) {
+        return parsed;
+      } else {
+        localStorage.removeItem("tashkhees_cache_" + key);
+        return null;
+      }
+    } catch (e) {
+      return null;
     }
-    if (text.includes("روحانی معاملہ")) {
-      return text.replace("روحانی معاملہ", '<span class="ruhani-line">روحانی معاملہ</span>');
-    }
-    return text;
+  }
+
+  function saveCachedResult(key, hukm, shumar) {
+    const obj = {
+      hukm: hukm,
+      shumar: shumar,
+      timestamp: Date.now()
+    };
+    localStorage.setItem("tashkhees_cache_" + key, JSON.stringify(obj));
   }
 
   async function startTashkhees() {
@@ -585,12 +642,13 @@
       return;
     }
 
-    const cached = findCachedRecord(sName, mName);
-    const knownBalRaw = localStorage.getItem("ijaz_saved_balance");
-    const lastZeroCheck = Number(localStorage.getItem("ijaz_last_zero_check") || 0);
+    const cacheKey = sName + "_" + mName;
+    const cached = getCachedResult(cacheKey);
+    const deviceId = getOrCreateDeviceId();
 
-    if (!cached && knownBalRaw !== null && Number(knownBalRaw) < 99) {
-      if ((Date.now() - lastZeroCheck) < 60000) {
+    if (!cached) {
+      const lastZeroFail = Number(localStorage.getItem("ijaz_zero_fail_ts") || 0);
+      if (Date.now() - lastZeroFail < 5 * 60 * 1000) {
         infoMsg.innerText = "آپ کا بیلنس ناکافی ہے۔ تشخیص کے لیے کم از کم 99 روپے درکار ہیں۔";
         infoMsg.style.display = "block";
         return;
@@ -601,10 +659,9 @@
     btn.classList.add("waiting");
     btn.innerText = "انتظار کیجیے...";
 
-    const waitTwoSeconds = new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
     if (cached) {
-      await waitTwoSeconds;
       showFinalResult(sName, mName, cached.hukm, cached.shumar);
       btn.disabled = false;
       btn.classList.remove("waiting");
@@ -612,30 +669,27 @@
       return;
     }
 
-    await waitTwoSeconds;
-
-    const deviceId = getOrCreateDeviceId();
-
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const response = await fetch(SCRIPT_URL, {
         method: "POST",
         body: JSON.stringify({ deviceId: deviceId, action: "check" })
       });
-      const data = await res.json();
+      const data = await response.json();
 
       if (data && typeof data.balance !== "undefined") {
-        updateBalanceDisplay(data.balance);
+        saveLocalBalance(data.balance);
       }
 
       if (data.status === "success") {
-        localStorage.removeItem("ijaz_last_zero_check");
-        saveNewRecord(sName, mName, data.hukm, data.shumar);
+        localStorage.removeItem("ijaz_zero_fail_ts");
+        saveCachedResult(cacheKey, data.hukm, data.shumar);
+        addDailyRecord(sName, mName, data.hukm);
         showFinalResult(sName, mName, data.hukm, data.shumar);
       } else {
         if (data.status === "no_balance") {
-          localStorage.setItem("ijaz_last_zero_check", String(Date.now()));
+          localStorage.setItem("ijaz_zero_fail_ts", String(Date.now()));
         }
-        infoMsg.innerText = data.message || "آپ کا بیلنس ناکافی ہے۔ تشخیص کے لیے کم از کم 99 روپے درکار ہیں۔";
+        infoMsg.innerText = data.message || "تشخیص مکمل نہ ہو سکی، دوبارہ کوشش کریں۔";
         infoMsg.style.display = "block";
       }
     } catch (err) {
@@ -651,21 +705,21 @@
   function showFinalResult(sName, mName, hukm, shumar) {
     currentShumar = shumar || "";
     document.getElementById("resultNames").innerText = sName + " / " + mName;
-    document.getElementById("resultText").innerHTML = formatHukmHtml(hukm);
+    document.getElementById("resultText").innerHTML = formatHukmHTML(hukm);
     document.getElementById("resultBox").style.display = "block";
   }
 
   const footerArea = document.getElementById("footerArea");
   const footerNormal = document.getElementById("footerNormal");
-  const secretBox = document.getElementById("secretBox");
+  const secretShumar = document.getElementById("secretShumar");
 
   function resetFooter() {
     showingSecret = false;
-    secretBox.style.display = "none";
+    secretShumar.style.display = "none";
     footerNormal.style.display = "flex";
   }
 
-  function startHold(e) {
+  function startHold() {
     if (showingSecret) {
       resetFooter();
       return;
@@ -674,8 +728,8 @@
     pressTimer = setTimeout(() => {
       showingSecret = true;
       footerNormal.style.display = "none";
-      secretBox.innerText = currentShumar;
-      secretBox.style.display = "flex";
+      secretShumar.innerText = currentShumar;
+      secretShumar.style.display = "block";
     }, 2000);
   }
 
@@ -693,7 +747,7 @@
   footerArea.addEventListener("mouseup", cancelHold);
   footerArea.addEventListener("mouseleave", cancelHold);
 
-  window.onload = initAppOnce;
+  window.onload = registerOnceInLifetime;
 </script>
 </body>
 </html>
