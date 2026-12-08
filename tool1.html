@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>روحانی تشخیص</title>
+<title>روحانی تشخیص - آستانہ عالیہ قادریہ</title>
 <style>
   * {
     box-sizing: border-box;
@@ -16,7 +16,7 @@
     width: 100%;
     overflow: hidden;
     font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, Arial, sans-serif;
-    background-color: #f4f7f5;
+    background: #f4f7f5;
     color: #1a1a1a;
     display: flex;
     flex-direction: column;
@@ -24,34 +24,31 @@
   }
   .header {
     background: #ffffff;
-    padding: 10px 12px 12px 12px;
+    padding: 8px 10px 6px 10px;
     text-align: center;
-    border-bottom: 3px solid #0d5c3e;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border-bottom: 2px solid #0d5c3e;
   }
   .bismillah {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     color: #0d5c3e;
     font-weight: bold;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
   .title {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     font-weight: bold;
     color: #9e1b1b;
   }
   .id-bar {
-    background: #ffffff;
-    margin: 8px 12px 0 12px;
-    padding: 7px 12px;
-    border: 2px solid #0d5c3e;
-    border-radius: 12px;
+    background: #e9f2ed;
+    padding: 6px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.9rem;
-    font-weight: bold;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #c5dcd0;
     color: #063b27;
+    font-weight: bold;
   }
   .id-box {
     display: flex;
@@ -59,17 +56,37 @@
     gap: 6px;
   }
   .copy-btn {
-    background: #f5d020;
-    color: #063b27;
-    border: 1.5px solid #0d5c3e;
-    padding: 3px 10px;
-    border-radius: 7px;
+    background: #0d5c3e;
+    color: #ffffff;
+    border: none;
+    padding: 3px 8px;
+    border-radius: 5px;
     font-weight: bold;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     cursor: pointer;
   }
-  .balance-val {
-    color: #9e1b1b;
+  .tabs-bar {
+    display: flex;
+    background: #dcebe3;
+    padding: 4px 10px;
+    gap: 8px;
+    border-bottom: 1px solid #c5dcd0;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: transparent;
+    color: #063b27;
+  }
+  .tab-btn.active {
+    background: #0d5c3e;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
   }
   .main-container {
     flex: 1;
@@ -77,45 +94,58 @@
     flex-direction: column;
     justify-content: center;
     padding: 10px 12px;
+    overflow: hidden;
+  }
+  .tab-panel {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tab-panel.active {
+    display: flex;
   }
   .card {
     background: #ffffff;
-    border-radius: 16px;
-    padding: 16px 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    border: 3px solid #0d5c3e;
+    color: #1a1a1a;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    border: 2px solid #0d5c3e;
   }
   .inputs-row {
     display: flex;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .input-group {
     flex: 1;
     display: flex;
     flex-direction: column;
-    text-align: center;
   }
   .input-group label {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: bold;
-    color: #0d5c3e;
-    margin-bottom: 6px;
+    color: #063b27;
+    margin-bottom: 4px;
+    text-align: center;
   }
   .input-group input {
     width: 100%;
     padding: 10px 8px;
     border: 2px solid #0d5c3e;
-    border-radius: 10px;
-    font-size: 1.05rem;
+    border-radius: 8px;
+    font-size: 1rem;
     font-weight: bold;
     text-align: center;
     outline: none;
-    background: #ffffff;
-    color: #1a1a1a;
+    background: #f9fbfa;
+    color: #111111;
   }
   .input-group input:focus {
-    background: #f7fcf9;
+    border-color: #9e1b1b;
+    background: #ffffff;
   }
   .action-btn {
     width: 100%;
@@ -124,129 +154,176 @@
     color: #ffffff;
     border: none;
     border-radius: 10px;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(13, 92, 62, 0.25);
+    box-shadow: 0 4px 10px rgba(13, 92, 62, 0.25);
+    transition: background 0.2s;
   }
-  .action-btn:active {
-    transform: scale(0.98);
-  }
-  .action-btn:disabled {
-    opacity: 0.85;
+  .action-btn.waiting {
+    background: #b71c1c;
+    color: #ffffff;
     cursor: not-allowed;
+  }
+  .hadiya-note {
+    text-align: center;
+    color: #b71c1c;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 8px;
   }
   .result-box {
     display: none;
-    background: #ffffff;
-    border: 2px solid #0d5c3e;
+    background: #f7fbf9;
+    border: 2px dashed #0d5c3e;
     border-radius: 12px;
-    padding: 14px 10px;
+    padding: 12px;
     text-align: center;
-    margin-top: 14px;
+    margin-top: 12px;
   }
   .result-names {
-    font-size: 1.05rem;
-    color: #0d5c3e;
+    font-size: 0.95rem;
+    color: #063b27;
     font-weight: bold;
-    margin-bottom: 8px;
-    border-bottom: 1px solid #d5e5dc;
-    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #cce3d8;
+    padding-bottom: 4px;
   }
   .result-text {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: bold;
     color: #9e1b1b;
     line-height: 1.65;
   }
-  .roohani-subline {
+  .ruhani-line {
     display: block;
-    margin-top: 6px;
-    font-size: 1.1rem;
+    margin-top: 4px;
     color: #063b27;
-    font-weight: bold;
+    font-size: 1rem;
   }
   .info-msg {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: bold;
-    color: #9e1b1b;
+    color: #b71c1c;
     text-align: center;
-    margin-top: 10px;
+    margin-top: 8px;
     display: none;
   }
-  .footer-wrapper {
+  .record-card {
     background: #ffffff;
-    border-top: 3px solid #0d5c3e;
-    padding: 6px 8px;
-    user-select: none;
+    border-radius: 14px;
+    padding: 12px;
+    border: 2px solid #0d5c3e;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
   }
-  .footer-grid {
+  .record-summary {
+    background: #e9f2ed;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: bold;
+    color: #063b27;
+    margin-bottom: 8px;
+    border: 1px solid #c5dcd0;
+  }
+  .record-list {
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 2px;
+  }
+  .record-item {
+    background: #f9fbfa;
+    border: 1px solid #cce3d8;
+    border-right: 4px solid #0d5c3e;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+  .record-item-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: #063b27;
+    margin-bottom: 3px;
+  }
+  .record-item-hukm {
+    color: #9e1b1b;
+    font-weight: bold;
+  }
+  .empty-record {
+    text-align: center;
+    color: #666666;
+    padding: 20px 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+  }
+  .footer {
+    background: #ffffff;
+    border-top: 2px solid #0d5c3e;
     display: flex;
     align-items: stretch;
-    justify-content: space-between;
-    gap: 6px;
+    user-select: none;
     min-height: 76px;
   }
   .footer-side {
-    background: #fdf9e7;
-    border: 2px solid #e6c229;
-    border-radius: 10px;
-    padding: 4px 8px;
+    width: 24%;
+    background: #fdf6e2;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: bold;
-    color: #0d5c3e;
-    min-width: 72px;
-    line-height: 1.35;
+    color: #5c4308;
+    padding: 4px;
+    line-height: 1.3;
   }
   .footer-center {
     flex: 1;
-    background: #ffffff;
-    border: 2px solid #0d5c3e;
-    border-radius: 10px;
-    padding: 4px 6px;
+    border-right: 1px solid #e0d3b0;
+    border-left: 1px solid #e0d3b0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    line-height: 1.32;
-  }
-  .fc-name {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #063b27;
-  }
-  .fc-phone {
-    font-size: 0.85rem;
-    font-weight: bold;
-    color: #9e1b1b;
-  }
-  .fc-email {
+    padding: 4px 6px;
     font-size: 0.78rem;
-    font-weight: bold;
-    color: #1a1a1a;
+    line-height: 1.35;
   }
-  .fc-note {
-    font-size: 0.75rem;
+  .footer-name {
+    color: #9e1b1b;
     font-weight: bold;
-    color: #0d5c3e;
+    font-size: 0.9rem;
+  }
+  .footer-contact {
+    color: #111111;
+    font-weight: bold;
+    direction: ltr;
+  }
+  .footer-note {
+    color: #d00000;
+    font-weight: 900;
+    font-size: 0.84rem;
+    margin-top: 2px;
   }
   .secret-box {
     display: none;
-    min-height: 76px;
-    background: #fdf9e7;
-    border: 2px solid #0d5c3e;
-    border-radius: 10px;
+    width: 100%;
+    background: #063b27;
+    color: #f7d96e;
     justify-content: center;
     align-items: center;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: bold;
-    color: #9e1b1b;
     letter-spacing: 2px;
   }
 </style>
@@ -266,60 +343,99 @@
     </div>
     <div>
       <span>بیلنس: </span>
-      <strong id="balanceText" class="balance-val">---</strong>
+      <strong id="balanceText" style="color:#9e1b1b;">0 روپے</strong>
     </div>
+  </div>
+
+  <div class="tabs-bar">
+    <button id="tabBtnTashkhees" class="tab-btn active" onclick="switchTab('tashkhees')">تشخیص</button>
+    <button id="tabBtnRecord" class="tab-btn" onclick="switchTab('record')">آج کا ریکارڈ</button>
   </div>
 
   <div class="main-container">
-    <div class="card">
-      <div class="inputs-row">
-        <div class="input-group">
-          <label for="sahilName">سائل کا نام</label>
-          <input type="text" id="sahilName" placeholder="نام لکھیں">
+    <div id="panelTashkhees" class="tab-panel active">
+      <div class="card">
+        <div class="inputs-row">
+          <div class="input-group">
+            <label for="sahilName">سائل کا نام</label>
+            <input type="text" id="sahilName" placeholder="نام لکھیں">
+          </div>
+          <div class="input-group">
+            <label for="motherName">والدہ کا نام</label>
+            <input type="text" id="motherName" placeholder="والدہ کا نام">
+          </div>
         </div>
-        <div class="input-group">
-          <label for="motherName">والدہ کا نام</label>
-          <input type="text" id="motherName" placeholder="والدہ کا نام">
+
+        <button id="checkBtn" class="action-btn" onclick="startTashkhees()">تشخیص کریں</button>
+        <div class="hadiya-note">(فی تشخیص ہدیہ 99 روپے)</div>
+
+        <div id="infoMsg" class="info-msg"></div>
+
+        <div id="resultBox" class="result-box">
+          <div id="resultNames" class="result-names"></div>
+          <div id="resultText" class="result-text"></div>
         </div>
       </div>
+    </div>
 
-      <button id="checkBtn" class="action-btn" onclick="startTashkhees()">تشخیص کریں</button>
-
-      <div id="infoMsg" class="info-msg"></div>
-
-      <div id="resultBox" class="result-box">
-        <div id="resultNames" class="result-names"></div>
-        <div id="resultText" class="result-text"></div>
+    <div id="panelRecord" class="tab-panel">
+      <div class="record-card">
+        <div class="record-summary">
+          <span>کل تشخیصات: <strong id="recTotalCount">0</strong></span>
+          <span>کل خرچ: <strong id="recTotalSpent" style="color:#9e1b1b;">0 روپے</strong></span>
+        </div>
+        <div id="recordList" class="record-list"></div>
       </div>
     </div>
   </div>
 
-  <div class="footer-wrapper" id="footerArea">
-    <div class="footer-grid" id="footerNormal">
+  <div class="footer" id="footerArea">
+    <div id="footerNormal" style="display:flex; width:100%;">
       <div class="footer-side">
         <span>پیشکش</span>
         <span>و</span>
         <span>ترتیب</span>
       </div>
       <div class="footer-center">
-        <div class="fc-name">سید اعجاز قادری</div>
-        <div class="fc-phone" dir="ltr">923453232879</div>
-        <div class="fc-email" dir="ltr">S.Ajaz.apps@gmail.com</div>
-        <div class="fc-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+        <div class="footer-name">سید اعجاز قادری</div>
+        <div class="footer-contact">923453232879</div>
+        <div class="footer-contact">S.Ajaz.apps@gmail.com</div>
+        <div class="footer-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
       </div>
       <div class="footer-side">
         <span>دسمبر</span>
         <span>2026</span>
       </div>
     </div>
-    <div class="secret-box" id="secretShumar"></div>
+    <div id="secretBox" class="secret-box"></div>
   </div>
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw94UOHvy7ntdR_ISrst914xUzwet1IyJsmOSvNzFfZ6Q_WFBOOQrYzBjBUv6JwcHAQ8g/exec";
+  const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
   let currentShumar = "";
   let pressTimer = null;
   let showingSecret = false;
+
+  function switchTab(tabName) {
+    const btnT = document.getElementById("tabBtnTashkhees");
+    const btnR = document.getElementById("tabBtnRecord");
+    const panT = document.getElementById("panelTashkhees");
+    const panR = document.getElementById("panelRecord");
+
+    if (tabName === "tashkhees") {
+      btnT.classList.add("active");
+      btnR.classList.remove("active");
+      panT.classList.add("active");
+      panR.classList.remove("active");
+    } else {
+      btnR.classList.add("active");
+      btnT.classList.remove("active");
+      panR.classList.add("active");
+      panT.classList.remove("active");
+      renderDailyRecords();
+    }
+  }
 
   function getOrCreateDeviceId() {
     let id = localStorage.getItem("ijaz_tashkhees_id");
@@ -332,6 +448,12 @@
     return id;
   }
 
+  function updateBalanceDisplay(val) {
+    const num = Number(val) || 0;
+    localStorage.setItem("ijaz_saved_balance", String(num));
+    document.getElementById("balanceText").innerText = num + " روپے";
+  }
+
   function copyId() {
     const id = document.getElementById("deviceIdText").innerText;
     navigator.clipboard.writeText(id);
@@ -340,19 +462,28 @@
     setTimeout(() => { btn.innerText = "کاپی"; }, 1500);
   }
 
-  async function syncInitialStatus() {
+  async function initAppOnce() {
     const deviceId = getOrCreateDeviceId();
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({ deviceId: deviceId, action: "status" })
-      });
-      const data = await res.json();
-      if (data && typeof data.balance !== "undefined") {
-        document.getElementById("balanceText").innerText = data.balance + " روپے";
-      }
-    } catch (e) {
-      document.getElementById("balanceText").innerText = "0 روپے";
+    const savedBal = localStorage.getItem("ijaz_saved_balance");
+    if (savedBal !== null) {
+      document.getElementById("balanceText").innerText = savedBal + " روپے";
+    }
+
+    cleanOldRecords();
+
+    const isRegistered = localStorage.getItem("ijaz_lifetime_registered");
+    if (!isRegistered) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ deviceId: deviceId, action: "status" })
+        });
+        const data = await res.json();
+        if (data && typeof data.balance !== "undefined") {
+          updateBalanceDisplay(data.balance);
+          localStorage.setItem("ijaz_lifetime_registered", "true");
+        }
+      } catch (e) {}
     }
   }
 
@@ -360,46 +491,81 @@
     return str.trim().replace(/\s+/g, " ");
   }
 
-  function getCachedResult(key) {
-    const raw = localStorage.getItem("tashkhees_cache_" + key);
-    if (!raw) return null;
+  function getRecordsList() {
     try {
-      const parsed = JSON.parse(raw);
+      const raw = localStorage.getItem("ijaz_24h_records");
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
       const now = Date.now();
-      const twentyFourHours = 24 * 60 * 60 * 1000;
-      if (now - parsed.timestamp < twentyFourHours) {
-        return parsed;
-      } else {
-        localStorage.removeItem("tashkhees_cache_" + key);
-        return null;
-      }
+      return arr.filter(item => (now - item.timestamp) < TWENTY_FOUR_HOURS);
     } catch (e) {
-      return null;
+      return [];
     }
   }
 
-  function saveCachedResult(key, hukm, shumar) {
-    const obj = {
+  function cleanOldRecords() {
+    const valid = getRecordsList();
+    localStorage.setItem("ijaz_24h_records", JSON.stringify(valid));
+  }
+
+  function findCachedRecord(sName, mName) {
+    const list = getRecordsList();
+    return list.find(item => item.sName === sName && item.mName === mName) || null;
+  }
+
+  function saveNewRecord(sName, mName, hukm, shumar) {
+    const list = getRecordsList();
+    list.unshift({
+      sName: sName,
+      mName: mName,
       hukm: hukm,
       shumar: shumar,
+      fee: 99,
       timestamp: Date.now()
-    };
-    localStorage.setItem("tashkhees_cache_" + key, JSON.stringify(obj));
+    });
+    localStorage.setItem("ijaz_24h_records", JSON.stringify(list));
   }
 
-  function formatHukmHTML(rawHukm) {
-    const text = String(rawHukm || "").trim();
+  function renderDailyRecords() {
+    const list = getRecordsList();
+    localStorage.setItem("ijaz_24h_records", JSON.stringify(list));
+
+    const container = document.getElementById("recordList");
+    const countEl = document.getElementById("recTotalCount");
+    const spentEl = document.getElementById("recTotalSpent");
+
+    countEl.innerText = list.length;
+    spentEl.innerText = (list.length * 99) + " روپے";
+
+    if (list.length === 0) {
+      container.innerHTML = '<div class="empty-record">گزشتہ 24 گھنٹوں میں کوئی تشخیص نہیں کی گئی۔</div>';
+      return;
+    }
+
+    container.innerHTML = list.map(item => {
+      const d = new Date(item.timestamp);
+      const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      return `
+        <div class="record-item">
+          <div class="record-item-top">
+            <span>${item.sName} / ${item.mName}</span>
+            <span dir="ltr" style="font-size:0.78rem; color:#555;">${timeStr}</span>
+          </div>
+          <div class="record-item-hukm">${item.hukm}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function formatHukmHtml(rawHukm) {
+    let text = String(rawHukm || "").trim();
     if (text.includes("(روحانی معاملہ)")) {
-      const mainPart = text.replace("(روحانی معاملہ)", "").trim();
-      return `<div>${mainPart}</div><div class="roohani-subline">(روحانی معاملہ)</div>`;
+      return text.replace("(روحانی معاملہ)", '<span class="ruhani-line">(روحانی معاملہ)</span>');
     }
     if (text.includes("روحانی معاملہ")) {
-      const parts = text.split("روحانی معاملہ");
-      const mainPart = parts[0].trim();
-      const tailPart = parts[1] ? parts[1].trim() : "";
-      return `<div>${mainPart}</div><div class="roohani-subline">روحانی معاملہ ${tailPart}</div>`;
+      return text.replace("روحانی معاملہ", '<span class="ruhani-line">روحانی معاملہ</span>');
     }
-    return `<div>${text}</div>`;
+    return text;
   }
 
   async function startTashkhees() {
@@ -419,12 +585,21 @@
       return;
     }
 
-    btn.disabled = true;
-    btn.innerText = "انتظار کیجیے...";
+    const cached = findCachedRecord(sName, mName);
+    const knownBalRaw = localStorage.getItem("ijaz_saved_balance");
+    const lastZeroCheck = Number(localStorage.getItem("ijaz_last_zero_check") || 0);
 
-    const cacheKey = sName + "_" + mName;
-    const cached = getCachedResult(cacheKey);
-    const deviceId = getOrCreateDeviceId();
+    if (!cached && knownBalRaw !== null && Number(knownBalRaw) < 99) {
+      if ((Date.now() - lastZeroCheck) < 60000) {
+        infoMsg.innerText = "آپ کا بیلنس ناکافی ہے۔ تشخیص کے لیے کم از کم 99 روپے درکار ہیں۔";
+        infoMsg.style.display = "block";
+        return;
+      }
+    }
+
+    btn.disabled = true;
+    btn.classList.add("waiting");
+    btn.innerText = "انتظار کیجیے...";
 
     const waitTwoSeconds = new Promise(resolve => setTimeout(resolve, 2000));
 
@@ -432,27 +607,35 @@
       await waitTwoSeconds;
       showFinalResult(sName, mName, cached.hukm, cached.shumar);
       btn.disabled = false;
+      btn.classList.remove("waiting");
       btn.innerText = "تشخیص کریں";
       return;
     }
 
+    await waitTwoSeconds;
+
+    const deviceId = getOrCreateDeviceId();
+
     try {
-      const fetchPromise = fetch(SCRIPT_URL, {
+      const res = await fetch(SCRIPT_URL, {
         method: "POST",
         body: JSON.stringify({ deviceId: deviceId, action: "check" })
-      }).then(r => r.json());
-
-      const [_, data] = await Promise.all([waitTwoSeconds, fetchPromise]);
+      });
+      const data = await res.json();
 
       if (data && typeof data.balance !== "undefined") {
-        document.getElementById("balanceText").innerText = data.balance + " روپے";
+        updateBalanceDisplay(data.balance);
       }
 
       if (data.status === "success") {
-        saveCachedResult(cacheKey, data.hukm, data.shumar);
+        localStorage.removeItem("ijaz_last_zero_check");
+        saveNewRecord(sName, mName, data.hukm, data.shumar);
         showFinalResult(sName, mName, data.hukm, data.shumar);
       } else {
-        infoMsg.innerText = data.message || "تشخیص مکمل نہ ہو سکی، دوبارہ کوشش کریں۔";
+        if (data.status === "no_balance") {
+          localStorage.setItem("ijaz_last_zero_check", String(Date.now()));
+        }
+        infoMsg.innerText = data.message || "آپ کا بیلنس ناکافی ہے۔ تشخیص کے لیے کم از کم 99 روپے درکار ہیں۔";
         infoMsg.style.display = "block";
       }
     } catch (err) {
@@ -461,23 +644,24 @@
     }
 
     btn.disabled = false;
+    btn.classList.remove("waiting");
     btn.innerText = "تشخیص کریں";
   }
 
   function showFinalResult(sName, mName, hukm, shumar) {
     currentShumar = shumar || "";
     document.getElementById("resultNames").innerText = sName + " / " + mName;
-    document.getElementById("resultText").innerHTML = formatHukmHTML(hukm);
+    document.getElementById("resultText").innerHTML = formatHukmHtml(hukm);
     document.getElementById("resultBox").style.display = "block";
   }
 
   const footerArea = document.getElementById("footerArea");
   const footerNormal = document.getElementById("footerNormal");
-  const secretShumar = document.getElementById("secretShumar");
+  const secretBox = document.getElementById("secretBox");
 
   function resetFooter() {
     showingSecret = false;
-    secretShumar.style.display = "none";
+    secretBox.style.display = "none";
     footerNormal.style.display = "flex";
   }
 
@@ -490,8 +674,8 @@
     pressTimer = setTimeout(() => {
       showingSecret = true;
       footerNormal.style.display = "none";
-      secretShumar.innerText = currentShumar;
-      secretShumar.style.display = "flex";
+      secretBox.innerText = currentShumar;
+      secretBox.style.display = "flex";
     }, 2000);
   }
 
@@ -509,7 +693,7 @@
   footerArea.addEventListener("mouseup", cancelHold);
   footerArea.addEventListener("mouseleave", cancelHold);
 
-  window.onload = syncInitialStatus;
+  window.onload = initAppOnce;
 </script>
 </body>
 </html>
