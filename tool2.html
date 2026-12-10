@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>استخارہ بالقرآن - سید اعجاز قادری</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Urdu Typesetting', Tahoma, sans-serif;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      background-color: #f4f7f5;
+      color: #111;
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-left: 2px solid #0b532c;
+      border-right: 2px solid #0b532c;
+      overflow: hidden;
+    }
+
+    /* Fixed Header */
+    .fixed-header {
+      flex-shrink: 0;
+      background: #ffffff;
+      z-index: 20;
+    }
+
+    .bismillah-bar {
+      text-align: center;
+      padding: 6px 10px 2px 10px;
+      color: #0b532c;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .main-title {
+      text-align: center;
+      color: #5c3317;
+      font-size: 26px;
+      font-weight: bold;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #0b532c;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: #f9fbf9;
+      border-bottom: 1px solid #d4e3da;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .id-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .id-code {
+      border: 1.5px solid #0b532c;
+      border-radius: 6px;
+      padding: 2px 8px;
+      background: #fff;
+      font-family: monospace;
+      font-size: 14px;
+      direction: ltr;
+    }
+
+    .copy-btn {
+      background: #0b532c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .balance-text {
+      color: #b71c1c;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #ffffff;
+      border-bottom: 2px solid #0b532c;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 4px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: 2px solid #0b532c;
+      background: #ffffff;
+      color: #0b532c;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-btn.active {
+      background: #0b532c;
+      color: #ffffff;
+    }
+
+    /* Scrollable Middle Area */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    /* Form Box */
+    .form-card {
+      border: 2px solid #0b532c;
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: auto 0;
+    }
+
+    .form-top-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-backspace {
+      flex: 1;
+      background: #0d47a1;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      flex: 1;
+      background: #b71c1c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid #90a4ae;
+      border-radius: 8px;
+      background: #f5f7f8;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+      color: #000;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #0b532c;
+      background: #ffffff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #0b532c;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn.waiting {
+      background: #fff3f3;
+      color: #d32f2f;
+      border: 2px solid #d32f2f;
+    }
+
+    .fee-note {
+      text-align: center;
+      color: #b71c1c;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .error-banner {
+      background: #ffebee;
+      color: #b71c1c;
+      border: 1.5px solid #b71c1c;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* Result Box */
+    .result-container {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 6px;
+    }
+
+    .ref-strip {
+      background: #eef7f1;
+      border: 1.5px solid #0b532c;
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      color: #0b532c;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .arabic-box {
+      background: #fffde7;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade', serif;
+      font-size: 24px;
+      line-height: 1.85;
+      color: #000000;
+      direction: rtl;
+    }
+
+    .translator-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 2px solid #0b532c;
+      border-radius: 8px;
+      background: #f4fbf6;
+      color: #0b532c;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .translation-box {
+      background: #f8f9fa;
+      border: 1.5px solid #b0bec5;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+      font-size: 17px;
+      line-height: 2.15;
+      color: #111;
+      text-align: justify;
+      min-height: 75px;
+    }
+
+    .save-toast {
+      display: none;
+      background: #e8f5e9;
+      color: #0b532c;
+      border: 1.5px solid #0b532c;
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn-new {
+      flex: 1;
+      background: #0b532c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: #c59b27;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-save.saved {
+      background: #2e7d32;
+    }
+
+    /* Record & Saved Lists */
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-bottom: 1.5px solid #d4e3da;
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .record-card {
+      border: 1.5px solid #0b532c;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rec-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .rec-question {
+      color: #b71c1c;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .rec-ref {
+      color: #0b532c;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .rec-arabic {
+      background: #fffde7;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    .rec-trans {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
+      font-size: 15px;
+      line-height: 2.05;
+      color: #222;
+      text-align: justify;
+    }
+
+    .btn-delete {
+      align-self: flex-end;
+      background: #b71c1c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-delete.confirm {
+      background: #e65100;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #555;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 30px 10px;
+      border: 1.5px solid #0b532c;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    /* Fixed Footer */
+    .fixed-footer {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-top: 2px solid #0b532c;
+      padding: 6px 8px;
+      z-index: 20;
+      user-select: none;
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .footer-side {
+      width: 24%;
+      border: 1.5px solid #c59b27;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0b532c;
+      line-height: 1.3;
+    }
+
+    .footer-center {
+      width: 52%;
+      border: 1.5px solid #0b532c;
+      border-radius: 8px;
+      text-align: center;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.25;
+    }
+
+    .fc-name {
+      color: #0b532c;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .fc-phone {
+      color: #b71c1c;
+      font-size: 13px;
+      font-weight: bold;
+      direction: ltr;
+    }
+
+    .fc-email {
+      color: #111;
+      font-size: 11px;
+      font-weight: bold;
+      direction: ltr;
+    }
+
+    .fc-note {
+      color: #0b532c;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* Secret Calculation Box */
+    .secret-calc-box {
+      display: none;
+      width: 100%;
+      border: 2px solid #0b532c;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 12px 10px;
+      justify-content: space-around;
+      align-items: center;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .calc-abjad {
+      color: #d32f2f;
+      font-size: 22px;
+      font-weight: bold;
+      font-family: monospace;
+    }
+
+    .calc-sep {
+      color: #777;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .calc-surah {
+      color: #0b532c;
+      font-size: 22px;
+      font-weight: bold;
+      font-family: monospace;
+    }
+
+    .calc-ayah {
+      color: #000000;
+      font-size: 22px;
+      font-weight: bold;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Fixed Header -->
+  <div class="fixed-header">
+    <div class="bismillah-bar">بسم اللہ الرحمن الرحیم</div>
+    <div class="main-title">استخارہ بالقرآن</div>
+
+    <div class="status-strip">
+      <div class="id-box">
+        <span>شناختی کوڈ:</span>
+        <span class="id-code" id="deviceIdDisplay">---</span>
+        <button class="copy-btn" id="copyIdBtn" onclick="copyDeviceId()">کاپی</button>
+      </div>
+      <div class="balance-text">بیلنس: <span id="balanceDisplay">0</span> روپے</div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">استخارہ</button>
+      <button class="tab-btn" id="tabBtn2" onclick="switchTab(2)">آج کا ریکارڈ</button>
+      <button class="tab-btn" id="tabBtn3" onclick="switchTab(3)">محفوظ استخارے</button>
+    </div>
+  </div>
+
+  <!-- Scrollable Middle Content -->
+  <div class="main-content" id="mainScrollArea">
+    <!-- Tab 1: Istikhara -->
+    <div class="tab-pane active" id="tab1">
+      <div class="form-card" id="istikharaFormCard">
+        <div class="form-top-btns">
+          <button class="btn-backspace" onclick="deleteOneChar()">ایک حرف مٹائیں</button>
+          <button class="btn-clear" onclick="clearAllInputs()">مکمل صاف کریں</button>
+        </div>
+
+        <div class="name-row">
+          <input type="text" class="input-field" id="sailName" placeholder="سائل کا نام" onfocus="setActiveInput(this)">
+          <input type="text" class="input-field" id="motherName" placeholder="والدہ کا نام" onfocus="setActiveInput(this)">
+        </div>
+
+        <input type="text" class="input-field" id="questionInput" placeholder="سوال لکھیں" onfocus="setActiveInput(this)">
+
+        <div class="error-banner" id="errorBanner"></div>
+
+        <button class="submit-btn" id="submitIstikharaBtn" onclick="startIstikhara()">استخارہ کریں</button>
+        <div class="fee-note">(فی استخارہ ہدیہ 49 روپے)</div>
+      </div>
+
+      <div class="result-container" id="resultContainer">
+        <div class="ref-strip" id="refStrip">سپارہ: - | سورت: - | آیت نمبر: -</div>
+        <div class="arabic-box" id="arabicTextBox">لوڈ ہو رہا ہے...</div>
+
+        <select class="translator-select" id="translatorSelect" onchange="changeTranslator()">
+          <option value="ur.maududi">تفہیم القرآن (مولانا ابوالاعلیٰ مودودی)</option>
+          <option value="ur.ahmedraza">کنز الایمان (امام احمد رضا خان بریلوی)</option>
+          <option value="ur.jalandhry">فتح محمد جالندھری</option>
+        </select>
+
+        <div class="translation-box" id="translationTextBox">ترجمہ لوڈ ہو رہا ہے...</div>
+
+        <div class="save-toast" id="saveToast">استخارہ کامیابی سے محفوظ ہو گیا ہے</div>
+
+        <div class="result-actions">
+          <button class="btn-new" onclick="resetToNewIstikhara()">نیا استخارہ</button>
+          <button class="btn-save" id="saveResultBtn" onclick="saveCurrentIstikhara()">محفوظ کریں</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Today's Record -->
+    <div class="tab-pane" id="tab2">
+      <div class="summary-bar">
+        <span>گزشتہ 24 گھنٹے کے استخارے: <span id="todayCount">0</span></span>
+        <span style="color:#b71c1c;">کل خرچ: <span id="todaySpent">0</span> روپے</span>
+      </div>
+      <div id="todayListContainer"></div>
+    </div>
+
+    <!-- Tab 3: Saved Istikharas -->
+    <div class="tab-pane" id="tab3">
+      <div class="summary-bar">
+        <span>مستقل محفوظ شدہ استخارے</span>
+        <span>کل: <span id="savedCount">0</span></span>
+      </div>
+      <div id="savedListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Fixed Footer -->
+  <div class="fixed-footer" id="fixedFooter">
+    <div class="footer-grid" id="footerNormalView"
+         onmousedown="startFooterHold()" onmouseup="cancelFooterHold()" onmouseleave="cancelFooterHold()"
+         ontouchstart="startFooterHold()" ontouchend="cancelFooterHold()" ontouchcancel="cancelFooterHold()">
+      <div class="footer-side">
+        <span>پیشکش</span>
+        <span>و</span>
+        <span>ترتیب</span>
+      </div>
+      <div class="footer-center">
+        <div class="fc-name">سید اعجاز قادری</div>
+        <div class="fc-phone">923453232879</div>
+        <div class="fc-email">S.Ajaz.apps@gmail.com</div>
+        <div class="fc-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+      </div>
+      <div class="footer-side">
+        <span id="footerMonth">دسمبر</span>
+        <span id="footerYear">2026</span>
+      </div>
+    </div>
+
+    <div class="secret-calc-box" id="secretCalcBox" onclick="hideSecretCalc()">
+      <span class="calc-abjad" id="calcAbjadVal">0</span>
+      <span class="calc-sep">|</span>
+      <span class="calc-surah" id="calcSurahVal">0</span>
+      <span class="calc-sep">|</span>
+      <span class="calc-ayah" id="calcAyahVal">0</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwjJBbXvPEND-dIzu-LlJxiaS066ki5WXKBvLmKl0WX6UqA52uHSKK6UpeLdi2GsAQM/exec";
+
+  const SURAH_NAMES_AR = [
+    "",
+    "سُورَةُ الْفَاتِحَةِ", "سُورَةُ الْبَقَرَةِ", "سُورَةُ آلِ عِمْرَانَ", "سُورَةُ النِّسَاءِ", "سُورَةُ الْمَائِدَةِ",
+    "سُورَةُ الْأَنْعَامِ", "سُورَةُ الْأَعْرَافِ", "سُورَةُ الْأَنْفَالِ", "سُورَةُ التَّوْبَةِ", "سُورَةُ يُونُسَ",
+    "سُورَةُ هُودٍ", "سُورَةُ يُوسُفَ", "سُورَةُ الرَّعْدِ", "سُورَةُ إِبْرَاهِيمَ", "سُورَةُ الْحِجْرِ",
+    "سُورَةُ النَّحْلِ", "سُورَةُ الْإِسْرَاءِ", "سُورَةُ الْكَهْفِ", "سُورَةُ مَرْيَمَ", "سُورَةُ طه",
+    "سُورَةُ الْأَنْبِيَاءِ", "سُورَةُ الْحَجِّ", "سُورَةُ الْمُؤْمِنُونَ", "سُورَةُ النُّورِ", "سُورَةُ الْفُرْقَانِ",
+    "سُورَةُ الشُّعَرَاءِ", "سُورَةُ النَّمْلِ", "سُورَةُ الْقَصَصِ", "سُورَةُ الْعَنْكَبُوتِ", "سُورَةُ الرُّومِ",
+    "سُورَةُ لُقْمَانَ", "سُورَةُ السَّجْدَةِ", "سُورَةُ الْأَحْزَابِ", "سُورَةُ سَبَإٍ", "سُورَةُ فَاطِرٍ",
+    "سُورَةُ يس", "سُورَةُ الصَّافَّاتِ", "سُورَةُ ص", "سُورَةُ الزُّمَرِ", "سُورَةُ غَافِرٍ",
+    "سُورَةُ فُصِّلَتْ", "سُورَةُ الشُّورَى", "سُورَةُ الزُّخْرُفِ", "سُورَةُ الدُّخَانِ", "سُورَةُ الْجَاثِيَةِ",
+    "سُورَةُ الْأَحْقَافِ", "سُورَةُ مُحَمَّدٍ", "سُورَةُ الْفَتْحِ", "سُورَةُ الْحُجُرَاتِ", "سُورَةُ ق",
+    "سُورَةُ الذَّارِيَاتِ", "سُورَةُ الطُّورِ", "سُورَةُ النَّجْمِ", "سُورَةُ الْقَمَرِ", "سُورَةُ الرَّحْمَنِ",
+    "سُورَةُ الْوَاقِعَةِ", "سُورَةُ الْحَدِيدِ", "سُورَةُ الْمُجَادَلَةِ", "سُورَةُ الْحَشْرِ", "سُورَةُ الْمُمْتَحَنَةِ",
+    "سُورَةُ الصَّفِّ", "سُورَةُ الْجُمُعَةِ", "سُورَةُ الْمُنَافِقُونَ", "سُورَةُ التَّغَابُنِ", "سُورَةُ الطَّلَاقِ",
+    "سُورَةُ التَّحْرِيمِ", "سُورَةُ الْمُلْكِ", "سُورَةُ الْقَلَمِ", "سُورَةُ الْحَاقَّةِ", "سُورَةُ الْمَعَارِجِ",
+    "سُورَةُ نُوحٍ", "سُورَةُ الْجِنِّ", "سُورَةُ الْمُزَّمِّلِ", "سُورَةُ الْمُدَّثِّرِ", "سُورَةُ الْقِيَامَةِ",
+    "سُورَةُ الْإِنْسَانِ", "سُورَةُ الْمُرْسَلَاتِ", "سُورَةُ النَّبَإِ", "سُورَةُ النَّازِعَاتِ", "سُورَةُ عَبَسَ",
+    "سُورَةُ التَّكْوِيرِ", "سُورَةُ الْانْفِطَارِ", "سُورَةُ الْمُطَفِّفِينَ", "سُورَةُ الْانْشِقَاقِ", "سُورَةُ الْبُرُوجِ",
+    "سُورَةُ الطَّارِقِ", "سُورَةُ الْأَعْلَى", "سُورَةُ الْغَاشِيَةِ", "سُورَةُ الْفَجْرِ", "سُورَةُ الْبَلَدِ",
+    "سُورَةُ الشَّمْسِ", "سُورَةُ اللَّيْلِ", "سُورَةُ الضُّحَى", "سُورَةُ الشَّرْحِ", "سُورَةُ التِّينِ",
+    "سُورَةُ الْعَلَقِ", "سُورَةُ الْقَدْرِ", "سُورَةُ الْبَيِّنَةِ", "سُورَةُ الزَّلْزَلَةِ", "سُورَةُ الْعَادِيَاتِ",
+    "سُورَةُ الْقَارِعَةِ", "سُورَةُ التَّكَاثُرِ", "سُورَةُ الْعَصْرِ", "سُورَةُ الْهُمَزَةِ", "سُورَةُ الْفِيلِ",
+    "سُورَةُ قُرَيْشٍ", "سُورَةُ الْمَاعُونِ", "سُورَةُ الْكَوْثَرِ", "سُورَةُ الْكَافِرُونَ", "سُورَةُ النَّصْرِ",
+    "سُورَةُ الْمَسَدِ", "سُورَةُ الْإِخْلَاصِ", "سُورَةُ الْفَلَقِ", "سُورَةُ النَّاسِ"
+  ];
+
+  const TRANSLATION_SOURCES = {
+    "ur.maududi": {
+      alquran: "ur.maududi",
+      fawaz: ["urd-abulaalamaududi", "urd-syedabulaalamaud"]
+    },
+    "ur.ahmedraza": {
+      alquran: "ur.ahmedraza",
+      fawaz: ["urd-ahmedrazakhan", "urd-imamahmedrazakha"]
+    },
+    "ur.jalandhry": {
+      alquran: "ur.jalandhry",
+      fawaz: ["urd-fatehmuhammadj", "urd-fatehmuhammadjal"]
+    }
+  };
+
+  const ABJAD_MAP = {
+    'ا': 1, 'آ': 1, 'أ': 1, 'ء': 1,
+    'ب': 2, 'پ': 2,
+    'ج': 3, 'چ': 3,
+    'د': 4, 'ڈ': 4,
+    'ہ': 5, 'ۂ': 5, 'ۃ': 5, 'ھ': 5,
+    'و': 6, 'ؤ': 6,
+    'ز': 7, 'ژ': 7,
+    'ح': 8,
+    'ط': 9,
+    'ی': 10, 'ئ': 10, 'ے': 10, 'ۓ': 10,
+    'ک': 20, 'گ': 20,
+    'ل': 30,
+    'م': 40,
+    'ن': 50, 'ں': 50,
+    'س': 60,
+    'ع': 70,
+    'ف': 80,
+    'ص': 90,
+    'ق': 100,
+    'ر': 200, 'ڑ': 200,
+    'ش': 300,
+    'ت': 400, 'ٹ': 400,
+    'ث': 500,
+    'خ': 600,
+    'ذ': 700,
+    'ض': 800,
+    'ظ': 900,
+    'غ': 1000
+  };
+
+  const URDU_MONTHS = [
+    "جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون",
+    "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"
+  ];
+
+  let activeInputEl = null;
+  let currentResultData = null;
+  let deleteConfirmMap = {};
+  let holdTimer = null;
+
+  function setFooterMonthYear() {
+    const now = new Date();
+    document.getElementById("footerMonth").innerText = URDU_MONTHS[now.getMonth()];
+    document.getElementById("footerYear").innerText = now.getFullYear();
+  }
+
+  function initApp() {
+    setFooterMonthYear();
+
+    let devId = localStorage.getItem("ijz_device_id");
+    if (!devId) {
+      const randNum = Math.floor(100000 + Math.random() * 900000);
+      devId = "IJZ-" + randNum;
+      localStorage.setItem("ijz_device_id", devId);
+    }
+    document.getElementById("deviceIdDisplay").innerText = devId;
+
+    const savedBal = localStorage.getItem("ijz_balance");
+    document.getElementById("balanceDisplay").innerText = savedBal !== null ? savedBal : "0";
+
+    activeInputEl = document.getElementById("sailName");
+    pruneOldRecords();
+  }
+
+  function setActiveInput(el) {
+    activeInputEl = el;
+  }
+
+  function deleteOneChar() {
+    if (!activeInputEl) activeInputEl = document.getElementById("sailName");
+    const val = activeInputEl.value;
+    if (val.length > 0) {
+      activeInputEl.value = val.slice(0, -1);
+    }
+    activeInputEl.focus();
+  }
+
+  function clearAllInputs() {
+    document.getElementById("sailName").value = "";
+    document.getElementById("motherName").value = "";
+    document.getElementById("questionInput").value = "";
+    hideError();
+    activeInputEl = document.getElementById("sailName");
+    activeInputEl.focus();
+  }
+
+  function copyDeviceId() {
+    const idText = document.getElementById("deviceIdDisplay").innerText;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(idText);
+    } else {
+      const temp = document.createElement("textarea");
+      temp.value = idText;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+    const btn = document.getElementById("copyIdBtn");
+    btn.innerText = "ہو گیا";
+    setTimeout(() => { btn.innerText = "کاپی"; }, 1500);
+  }
+
+  function calculateLocalAbjad(text) {
+    let sum = 0;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ABJAD_MAP[ch]) {
+        sum += ABJAD_MAP[ch];
+      }
+    }
+    return sum;
+  }
+
+  function showError(msg) {
+    const banner = document.getElementById("errorBanner");
+    banner.innerText = msg;
+    banner.style.display = "block";
+  }
+
+  function hideError() {
+    const banner = document.getElementById("errorBanner");
+    banner.style.display = "none";
+  }
+
+  function pruneOldRecords() {
+    const list = JSON.parse(localStorage.getItem("ijz_24h_records") || "[]");
+    const now = Date.now();
+    const valid = list.filter(item => (now - item.timestamp) <= 86400000);
+    localStorage.setItem("ijz_24h_records", JSON.stringify(valid));
+    return valid;
+  }
+
+  function formatTimeUrdu(ts) {
+    const d = new Date(ts);
+    let hrs = d.getHours();
+    const mins = String(d.getMinutes()).padStart(2, '0');
+    const period = hrs >= 12 ? "شام" : "صبح";
+    hrs = hrs % 12;
+    if (hrs === 0) hrs = 12;
+    return `${hrs}:${mins} (${period})`;
+  }
+
+  function startIstikhara() {
+    hideError();
+    const name = document.getElementById("sailName").value.trim();
+    const mother = document.getElementById("motherName").value.trim();
+    const question = document.getElementById("questionInput").value.trim();
+
+    if (!name || !mother || !question) {
+      showError("براہ کرم سائل کا نام، والدہ کا نام اور سوال مکمل درج کریں");
+      return;
+    }
+
+    const totalAbjad = calculateLocalAbjad(name + mother + question);
+    if (totalAbjad <= 0) {
+      showError("براہ کرم درست اردو یا عربی حروف درج کریں");
+      return;
+    }
+
+    const btn = document.getElementById("submitIstikharaBtn");
+    btn.disabled = true;
+    btn.classList.add("waiting");
+    btn.innerText = "انتظار کیجیے";
+
+    setTimeout(() => {
+      processIstikharaAfterDelay(name, mother, question, totalAbjad);
+    }, 2000);
+  }
+
+  async function processIstikharaAfterDelay(name, mother, question, totalAbjad) {
+    const btn = document.getElementById("submitIstikharaBtn");
+    const valid24h = pruneOldRecords();
+
+    const existingMatch = valid24h.find(item => item.totalAbjad === totalAbjad);
+
+    if (existingMatch && existingMatch.arabicText) {
+      btn.disabled = false;
+      btn.classList.remove("waiting");
+      btn.innerText = "استخارہ کریں";
+      displayIstikharaResult(existingMatch);
+      return;
+    }
+
+    const deviceId = localStorage.getItem("ijz_device_id");
+    const url = `${SCRIPT_URL}?action=istikhara&deviceId=${encodeURIComponent(deviceId)}&name=${encodeURIComponent(name)}&mother=${encodeURIComponent(mother)}&question=${encodeURIComponent(question)}`;
+
+    try {
+      const resp = await fetch(url);
+      const data = await resp.json();
+
+      btn.disabled = false;
+      btn.classList.remove("waiting");
+      btn.innerText = "استخارہ کریں";
+
+      if (data.balance !== undefined) {
+        localStorage.setItem("ijz_balance", data.balance);
+        document.getElementById("balanceDisplay").innerText = data.balance;
+      }
+
+      if (data.status === "insufficient") {
+        showError(data.message || "آپ کا بیلنس ناکافی ہے (کم از کم 49 روپے درکار ہیں)");
+        return;
+      }
+
+      if (data.status !== "success") {
+        showError(data.message || "سرور سے رابطے میں خرابی پیش آئی");
+        return;
+      }
+
+      const surahNum = Number(data.surahNum);
+      const ayahNum = Number(data.ayahNum);
+
+      const recordObj = {
+        id: "REC-" + Date.now(),
+        timestamp: Date.now(),
+        name: name,
+        mother: mother,
+        question: question,
+        totalAbjad: Number(data.totalAbjad),
+        surahNum: surahNum,
+        ayahNum: ayahNum,
+        juzNum: "-",
+        surahNameAr: SURAH_NAMES_AR[surahNum] || `سورت ${surahNum}`,
+        arabicText: "",
+        translations: {}
+      };
+
+      await fetchQuranVerseData(recordObj);
+
+      const updated24h = pruneOldRecords();
+      updated24h.unshift(recordObj);
+      localStorage.setItem("ijz_24h_records", JSON.stringify(updated24h));
+
+      displayIstikharaResult(recordObj);
+
+    } catch (err) {
+      btn.disabled = false;
+      btn.classList.remove("waiting");
+      btn.innerText = "استخارہ کریں";
+      showError("انٹرنیٹ یا سرور سے رابطہ نہیں ہو سکا، دوبارہ کوشش کریں");
+    }
+  }
+
+  function isValidUrduText(txt) {
+    if (!txt || txt.trim() === "") return false;
+    const urduSpecific = /[ٹڈڑںےہپچژگک]/;
+    const arOnlyDiacritics = /[ً-ْ]/g;
+    const arMarksCount = (txt.match(arOnlyDiacritics) || []).length;
+    if (!urduSpecific.test(txt) && arMarksCount > 4) {
+      return false;
+    }
+    return true;
+  }
+
+  async function fetchSingleTranslation(edKey, s, a) {
+    const src = TRANSLATION_SOURCES[edKey];
+    if (!src) return "";
+
+    try {
+      const res1 = await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${a}/${src.alquran}`);
+      if (res1.ok) {
+        const json1 = await res1.json();
+        if (json1 && json1.code === 200 && json1.data && json1.data.text) {
+          const t1 = json1.data.text.trim();
+          if (isValidUrduText(t1)) return t1;
+        }
+      }
+    } catch (e) {}
+
+    for (let i = 0; i < src.fawaz.length; i++) {
+      const slug = src.fawaz[i];
+      try {
+        const res2 = await fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/${slug}/${s}/${a}.json`);
+        if (res2.ok) {
+          const json2 = await res2.json();
+          if (json2 && json2.text) {
+            const t2 = json2.text.trim();
+            if (isValidUrduText(t2)) return t2;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (edKey === "ur.ahmedraza") {
+      try {
+        const res3 = await fetch(`https://api.quran.com/api/v4/quran/translations/158?verse_key=${s}:${a}`);
+        if (res3.ok) {
+          const json3 = await res3.json();
+          if (json3 && json3.translations && json3.translations[0] && json3.translations[0].text) {
+            const cleanText = json3.translations[0].text.replace(/<[^>]*>?/gm, '').trim();
+            if (isValidUrduText(cleanText)) return cleanText;
+          }
+        }
+      } catch (e) {}
+    }
+
+    return "";
+  }
+
+  async function fetchQuranVerseData(recordObj) {
+    const s = recordObj.surahNum;
+    const a = recordObj.ayahNum;
+
+    try {
+      const arRes = await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${a}/quran-uthmani`);
+      if (arRes.ok) {
+        const arJson = await arRes.json();
+        if (arJson.code === 200 && arJson.data) {
+          recordObj.arabicText = arJson.data.text;
+          recordObj.juzNum = arJson.data.juz;
+          if (arJson.data.surah && arJson.data.surah.name) {
+            recordObj.surahNameAr = arJson.data.surah.name;
+          }
+        }
+      }
+    } catch (e) {}
+
+    if (!recordObj.arabicText) {
+      try {
+        const arFallback = await fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmani/${s}/${a}.json`);
+        if (arFallback.ok) {
+          const fbJson = await arFallback.json();
+          if (fbJson && fbJson.text) recordObj.arabicText = fbJson.text;
+        }
+      } catch (e) {}
+    }
+
+    const edKeys = Object.keys(TRANSLATION_SOURCES);
+    const results = await Promise.all(
+      edKeys.map(key => fetchSingleTranslation(key, s, a))
+    );
+
+    edKeys.forEach((key, index) => {
+      if (results[index]) {
+        recordObj.translations[key] = results[index];
+      }
+    });
+  }
+
+  function displayIstikharaResult(recordObj) {
+    currentResultData = recordObj;
+
+    document.getElementById("calcAbjadVal").innerText = recordObj.totalAbjad;
+    document.getElementById("calcSurahVal").innerText = recordObj.surahNum;
+    document.getElementById("calcAyahVal").innerText = recordObj.ayahNum;
+
+    document.getElementById("istikharaFormCard").style.display = "none";
+    document.getElementById("resultContainer").style.display = "flex";
+    document.getElementById("mainScrollArea").scrollTop = 0;
+
+    const surahLabel = recordObj.surahNameAr || SURAH_NAMES_AR[recordObj.surahNum] || "";
+    const juzLabel = recordObj.juzNum && recordObj.juzNum !== "-" ? `سپارہ: ${recordObj.juzNum} | ` : "";
+
+    document.getElementById("refStrip").innerText =
+      `${juzLabel}${surahLabel} (${recordObj.surahNum}) | آیت نمبر: ${recordObj.ayahNum}`;
+
+    document.getElementById("arabicTextBox").innerText =
+      recordObj.arabicText || "آیت لوڈ نہیں ہو سکی";
+
+    document.getElementById("translatorSelect").value = "ur.maududi";
+
+    const saveBtn = document.getElementById("saveResultBtn");
+    const saveToast = document.getElementById("saveToast");
+    saveBtn.classList.remove("saved");
+    saveBtn.innerText = "محفوظ کریں";
+    saveToast.style.display = "none";
+
+    changeTranslator();
+  }
+
+  async function changeTranslator() {
+    if (!currentResultData) return;
+    const selectedEd = document.getElementById("translatorSelect").value;
+    const transBox = document.getElementById("translationTextBox");
+
+    if (currentResultData.translations && currentResultData.translations[selectedEd] && isValidUrduText(currentResultData.translations[selectedEd])) {
+      transBox.innerText = currentResultData.translations[selectedEd];
+      return;
+    }
+
+    transBox.innerText = "ترجمہ لوڈ ہو رہا ہے...";
+    const text = await fetchSingleTranslation(selectedEd, currentResultData.surahNum, currentResultData.ayahNum);
+
+    if (text) {
+      currentResultData.translations[selectedEd] = text;
+      transBox.innerText = text;
+      updateStoredRecordTranslation(currentResultData);
+    } else {
+      transBox.innerText = "انٹرنیٹ کی وجہ سے ترجمہ لوڈ نہیں ہو سکا، دوبارہ منتخب کریں";
+    }
+  }
+
+  function updateStoredRecordTranslation(updatedRec) {
+    const list = JSON.parse(localStorage.getItem("ijz_24h_records") || "[]");
+    const idx = list.findIndex(x => String(x.id) === String(updatedRec.id));
+    if (idx !== -1) {
+      list[idx] = updatedRec;
+      localStorage.setItem("ijz_24h_records", JSON.stringify(list));
+    }
+  }
+
+  function saveCurrentIstikhara() {
+    if (!currentResultData) return;
+    const savedList = JSON.parse(localStorage.getItem("ijz_saved_records") || "[]");
+
+    const alreadySaved = savedList.some(item => String(item.id) === String(currentResultData.id));
+    const selectedEd = document.getElementById("translatorSelect").value;
+    const currentTransText = document.getElementById("translationTextBox").innerText;
+
+    if (!alreadySaved) {
+      const toSave = {
+        ...currentResultData,
+        savedTranslation: currentTransText,
+        savedTranslatorKey: selectedEd
+      };
+      savedList.unshift(toSave);
+      localStorage.setItem("ijz_saved_records", JSON.stringify(savedList));
+    }
+
+    const saveBtn = document.getElementById("saveResultBtn");
+    const saveToast = document.getElementById("saveToast");
+    saveBtn.classList.add("saved");
+    saveBtn.innerText = "محفوظ ہو گیا";
+    saveToast.innerText = "استخارہ کامیابی سے محفوظ ہو گیا ہے";
+    saveToast.style.display = "block";
+  }
+
+  function resetToNewIstikhara() {
+    document.getElementById("resultContainer").style.display = "none";
+    document.getElementById("istikharaFormCard").style.display = "flex";
+    clearAllInputs();
+  }
+
+  function switchTab(tabNum) {
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById("tabBtn" + i).classList.remove("active");
+      document.getElementById("tab" + i).classList.remove("active");
+    }
+    document.getElementById("tabBtn" + tabNum).classList.add("active");
+    document.getElementById("tab" + tabNum).classList.add("active");
+    document.getElementById("mainScrollArea").scrollTop = 0;
+
+    if (tabNum === 2) renderTodayRecords();
+    if (tabNum === 3) {
+      deleteConfirmMap = {};
+      renderSavedRecords();
+    }
+  }
+
+  function renderTodayRecords() {
+    const valid = pruneOldRecords();
+    document.getElementById("todayCount").innerText = valid.length;
+    document.getElementById("todaySpent").innerText = valid.length * 49;
+
+    const container = document.getElementById("todayListContainer");
+    if (valid.length === 0) {
+      container.innerHTML = `<div class="empty-msg">گزشتہ 24 گھنٹے میں کوئی استخارہ نہیں کیا گیا</div>`;
+      return;
+    }
+
+    container.innerHTML = valid.map(item => {
+      const surahLabel = item.surahNameAr || SURAH_NAMES_AR[item.surahNum] || "";
+      const juzLabel = item.juzNum && item.juzNum !== "-" ? `سپارہ: ${item.juzNum} | ` : "";
+      const transText = (item.translations && item.translations["ur.maududi"]) ||
+                        Object.values(item.translations || {})[0] || "";
+      return `
+        <div class="record-card">
+          <div class="rec-header">
+            <span>${item.name} / ${item.mother}</span>
+            <span>${formatTimeUrdu(item.timestamp)}</span>
+          </div>
+          <div class="rec-question">سوال: ${item.question}</div>
+          <div class="rec-ref">${juzLabel}${surahLabel} (${item.surahNum}) | آیت: ${item.ayahNum}</div>
+          <div class="rec-arabic">${item.arabicText}</div>
+          <div class="rec-trans">${transText}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderSavedRecords() {
+    const saved = JSON.parse(localStorage.getItem("ijz_saved_records") || "[]");
+    document.getElementById("savedCount").innerText = saved.length;
+
+    const container = document.getElementById("savedListContainer");
+    if (saved.length === 0) {
+      container.innerHTML = `<div class="empty-msg">ابھی تک کوئی استخارہ محفوظ نہیں کیا گیا</div>`;
+      return;
+    }
+
+    container.innerHTML = saved.map((item, idx) => {
+      const recId = String(item.id || ("OLD-" + idx));
+      const surahLabel = item.surahNameAr || SURAH_NAMES_AR[item.surahNum] || "";
+      const juzLabel = item.juzNum && item.juzNum !== "-" ? `سپارہ: ${item.juzNum} | ` : "";
+      const transText = item.savedTranslation ||
+                        (item.translations && item.translations["ur.maududi"]) ||
+                        Object.values(item.translations || {})[0] || "";
+      const isConfirming = deleteConfirmMap[recId] === true;
+      return `
+        <div class="record-card">
+          <div class="rec-header">
+            <span>${item.name} / ${item.mother}</span>
+            <span>${formatTimeUrdu(item.timestamp)}</span>
+          </div>
+          <div class="rec-question">سوال: ${item.question}</div>
+          <div class="rec-ref">${juzLabel}${surahLabel} (${item.surahNum}) | آیت: ${item.ayahNum}</div>
+          <div class="rec-arabic">${item.arabicText}</div>
+          <div class="rec-trans">${transText}</div>
+          <button type="button" class="btn-delete ${isConfirming ? 'confirm' : ''}" data-recid="${recId}" onclick="handleDeleteSaved(this)">
+            ${isConfirming ? 'تصدیق کریں (دوبارہ دبائیں)' : 'حذف کریں'}
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function handleDeleteSaved(btnEl) {
+    const id = String(btnEl.getAttribute("data-recid"));
+    if (!deleteConfirmMap[id]) {
+      deleteConfirmMap[id] = true;
+      btnEl.classList.add("confirm");
+      btnEl.innerText = "تصدیق کریں (دوبارہ دبائیں)";
+      setTimeout(() => {
+        if (deleteConfirmMap[id]) {
+          delete deleteConfirmMap[id];
+          renderSavedRecords();
+        }
+      }, 5000);
+      return;
+    }
+
+    delete deleteConfirmMap[id];
+    const saved = JSON.parse(localStorage.getItem("ijz_saved_records") || "[]");
+    const filtered = saved.filter((item, idx) => String(item.id || ("OLD-" + idx)) !== id);
+    localStorage.setItem("ijz_saved_records", JSON.stringify(filtered));
+    renderSavedRecords();
+  }
+
+  function startFooterHold() {
+    cancelFooterHold();
+    holdTimer = setTimeout(() => {
+      document.getElementById("footerNormalView").style.display = "none";
+      document.getElementById("secretCalcBox").style.display = "flex";
+    }, 2000);
+  }
+
+  function cancelFooterHold() {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+  }
+
+  function hideSecretCalc() {
+    document.getElementById("secretCalcBox").style.display = "none";
+    document.getElementById("footerNormalView").style.display = "flex";
+  }
+
+  window.onload = initApp;
+</script>
+</body>
+</html>
